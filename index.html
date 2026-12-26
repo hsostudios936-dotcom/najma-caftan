@@ -59,7 +59,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- رأس الصفحة الملكي -->
+    <!-- رأس الصفحة الملكي (بدون صورة) -->
     <header class="bg-charcoal text-white border-b border-gold/35 sticky top-0 z-30 shadow-lg">
         <div class="max-w-5xl mx-auto px-4 py-4 text-center">
             <div class="flex items-center justify-center gap-3 mb-1">
@@ -119,6 +119,8 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-blue-800 inline-block"></span> أزرق
             </button>
         </div>
+
+        <div id="sheetNotice" class="hidden mt-2 text-xs bg-amber-50 border border-gold/30 text-amber-900 rounded-xl px-3 py-2"></div>
     </section>
 
     <!-- شبكة المنتجات -->
@@ -277,7 +279,11 @@
     </div>
 
     <script>
+        // 1) رقم واتساب Najma Caftan (0658160986)
         const WHATSAPP_NUMBER = "212658160986";
+
+        // 2) رابط CSV المنشور من Google Sheets (File > Share > Publish to web > CSV)
+        // الأعمدة: code | title | category | color | price | status | fabric | size | includes | images
         const SHEET_CSV_URL = "";
 
         const fallbackDresses = [
@@ -360,3 +366,205 @@
                 const imgs = (obj.images || "").split(/[|,\n]/).map(s => s.trim()).filter(Boolean);
                 const priceNum = Number(String(obj.price || "").replace(/[^\d.]/g, ""));
                 return {
+                    id: idx + 1,
+                    code: obj.code || `M${idx + 1}`,
+                    title: obj.title || "موديل بدون اسم",
+                    category: normalizeCategory(obj.category),
+                    color: obj.color || "",
+                    price: priceNum || obj.price || "حسب الطلب",
+                    status: obj.status || "متوفرة",
+                    fabric: obj.fabric || "غير محدد",
+                    size: obj.size || "غير محدد",
+                    includes: obj.includes || "حسب الاتفاق",
+                    images: imgs.length ? imgs : fallbackDresses[0].images
+                };
+            });
+        }
+
+        function formatPrice(price) {
+            return typeof price === "number" ? `${price} درهم` : price;
+        }
+
+        function badgeClass(status) {
+            if (isBusy(status)) return "bg-red-600 text-white";
+            if (/جديد|new/i.test(status)) return "bg-gold text-white";
+            return "bg-emerald-700 text-white";
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById("dressesGrid");
+            const noResults = document.getElementById("noResults");
+            const q = searchQuery.trim().toLowerCase();
+
+            const list = dressesData.filter(d => {
+                const catOk = activeCategory === "all" || d.category === activeCategory;
+                const colorOk = activeColor === "all" || d.color.includes(activeColor);
+                const qOk = !q || [d.code, d.title, d.color, d.fabric].some(v => String(v || "").toLowerCase().includes(q));
+                return catOk && colorOk && qOk;
+            });
+
+            if (!list.length) {
+                grid.innerHTML = "";
+                noResults.classList.remove("hidden");
+                return;
+            }
+            noResults.classList.add("hidden");
+
+            grid.innerHTML = list.map(d => {
+                const busy = isBusy(d.status);
+                const label = busy ? "محجوزة" : (d.status || "متوفرة");
+                return `
+                    <article onclick="openModal('${d.code}')" class="bg-white rounded-2xl border border-gold/20 overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer flex flex-col">
+                        <div class="relative aspect-[3/4] bg-gray-100 overflow-hidden">
+                            <img src="${d.images[0]}" alt="${d.title}" loading="lazy" class="w-full h-full object-cover ${busy ? "grayscale brightness-75" : ""}">
+                            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow ${badgeClass(d.status)}">${label}</span>
+                            <span class="absolute bottom-2 left-2 bg-black/60 text-white text-[11px] font-bold px-2 py-0.5 rounded-md">#${d.code}</span>
+                        </div>
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="font-bold text-sm text-charcoal line-clamp-1">${d.title}</h3>
+                            <p class="text-[11px] text-gray-500 mt-0.5 line-clamp-1">${d.size}</p>
+                            <div class="mt-auto pt-2 flex items-center justify-between">
+                                <span class="text-sm font-extrabold text-gold-dark">${formatPrice(d.price)}</span>
+                                <span class="text-[11px] text-gray-400">تفاصيل</span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function openModal(code) {
+            currentDress = dressesData.find(d => d.code === code);
+            if (!currentDress) return;
+            currentSlide = 0;
+
+            const busy = isBusy(currentDress.status);
+            document.getElementById("modalCode").textContent = `#${currentDress.code}`;
+            document.getElementById("modalTitle").textContent = currentDress.title;
+            document.getElementById("modalPrice").textContent = formatPrice(currentDress.price);
+            document.getElementById("modalFabric").textContent = currentDress.fabric;
+            document.getElementById("modalSize").textContent = currentDress.size;
+            document.getElementById("modalIncludes").textContent = currentDress.includes;
+
+            const badge = document.getElementById("modalBadge");
+            badge.textContent = busy ? "محجوزة" : (currentDress.status || "متوفرة");
+            badge.className = `absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold shadow-sm ${badgeClass(currentDress.status)}`;
+
+            const msg = encodeURIComponent(
+                `السلام عليكم Najma Caftan، بغيت نسول على توفر ${currentDress.title} (كود #${currentDress.code}) بثمن ${formatPrice(currentDress.price)}. واش متوفرة فالتاريخ: ... ؟`
+            );
+            const waBtn = document.getElementById("modalWhatsappBtn");
+            waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+            document.getElementById("modalWaText").textContent = busy
+                ? "محجوزة حالياً — اسألي عن تواريخ أخرى عبر واتساب"
+                : "احجزي الآن عبر واتساب";
+
+            renderSlide();
+            const modal = document.getElementById("dressModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function renderSlide() {
+            const imgs = currentDress.images;
+            const imgEl = document.getElementById("modalImage");
+            imgEl.src = imgs[currentSlide];
+            imgEl.alt = currentDress.title;
+            imgEl.classList.toggle("grayscale", isBusy(currentDress.status));
+            imgEl.classList.toggle("brightness-75", isBusy(currentDress.status));
+
+            const showNav = imgs.length > 1;
+            document.getElementById("prevImgBtn").classList.toggle("hidden", !showNav);
+            document.getElementById("nextImgBtn").classList.toggle("hidden", !showNav);
+
+            const dots = document.getElementById("sliderDots");
+            dots.classList.toggle("hidden", !showNav);
+            dots.innerHTML = imgs.map((_, i) =>
+                `<button onclick="goSlide(${i})" class="w-2 h-2 rounded-full ${i === currentSlide ? "bg-gold scale-125" : "bg-white/60"}"></button>`
+            ).join("");
+        }
+
+        function changeSlide(dir) {
+            const len = currentDress.images.length;
+            currentSlide = (currentSlide + dir + len) % len;
+            renderSlide();
+        }
+        function goSlide(i) { currentSlide = i; renderSlide(); }
+
+        function closeModal() {
+            const modal = document.getElementById("dressModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function resetFilters() {
+            activeCategory = "all";
+            activeColor = "all";
+            searchQuery = "";
+            document.getElementById("searchInput").value = "";
+            document.querySelectorAll(".filter-btn").forEach((b, i) => {
+                b.className = i === 0
+                    ? "filter-btn active flex-shrink-0 px-4 py-2 rounded-full text-sm font-bold transition bg-gold text-white shadow-sm"
+                    : "filter-btn flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition bg-white text-charcoal border border-gold/30 hover:border-gold";
+            });
+            document.querySelectorAll(".color-btn").forEach((b, i) => {
+                b.className = i === 0
+                    ? "color-btn active flex-shrink-0 px-2.5 py-1 rounded-full bg-charcoal text-white font-medium transition"
+                    : "color-btn flex-shrink-0 px-2.5 py-1 rounded-full bg-white border border-gray-200 flex items-center gap-1.5 hover:border-gold transition";
+            });
+            renderGrid();
+        }
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                activeCategory = btn.dataset.category;
+                document.querySelectorAll(".filter-btn").forEach(b => {
+                    b.className = "filter-btn flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition bg-white text-charcoal border border-gold/30 hover:border-gold";
+                });
+                btn.className = "filter-btn active flex-shrink-0 px-4 py-2 rounded-full text-sm font-bold transition bg-gold text-white shadow-sm";
+                renderGrid();
+            });
+        });
+
+        document.querySelectorAll(".color-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                activeColor = btn.dataset.color;
+                document.querySelectorAll(".color-btn").forEach(b => {
+                    b.className = "color-btn flex-shrink-0 px-2.5 py-1 rounded-full bg-white border border-gray-200 flex items-center gap-1.5 hover:border-gold transition";
+                });
+                btn.className = "color-btn active flex-shrink-0 px-2.5 py-1 rounded-full bg-charcoal text-white font-medium transition";
+                renderGrid();
+            });
+        });
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderGrid();
+        });
+
+        async function init() {
+            const generalMsg = encodeURIComponent("السلام عليكم Najma Caftan، بغيت نسول على الكتالوج والقياس.");
+            document.getElementById("floatingWhatsapp").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${generalMsg}`;
+
+            const notice = document.getElementById("sheetNotice");
+            if (SHEET_CSV_URL) {
+                try {
+                    const sep = SHEET_CSV_URL.includes("?") ? "&" : "?";
+                    const res = await fetch(`${SHEET_CSV_URL}${sep}_t=${Date.now()}`);
+                    const parsed = parseCSV(await res.text());
+                    if (parsed.length) dressesData = parsed;
+                } catch {
+                    notice.textContent = "تعذر قراءة Google Sheets حالياً، يتم عرض نسخة احتياطية.";
+                    notice.classList.remove("hidden");
+                }
+            } else {
+                notice.textContent = "وضع التجربة: عمر SHEET_CSV_URL برابط CSV ديال Google Sheets باش يطلعو الموديلات أوتوماتيكياً.";
+                notice.classList.remove("hidden");
+            }
+            renderGrid();
+        }
+
+        init();
+    </script>
+</body>
+</html>
