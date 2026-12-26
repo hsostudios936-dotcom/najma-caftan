@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Najma Caftan | لكراء وبيع أرقى التكاشط والقفاطن</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                        royal: ['Cinzel', 'Tajawal', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FAF7F2',
+                        gold: { DEFAULT: '#C5A059', light: '#E6CC92', dark: '#9B7632' },
+                        charcoal: '#1A1614',
+                        whatsapp: '#25D366',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #FAF7F2;
+            color: #1A1614;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-modal { animation: modalFadeIn 0.25s ease-out forwards; }
+
+        .royal-title {
+            font-family: 'Cinzel', 'Tajawal', serif;
+            background: linear-gradient(120deg, #8F6924 0%, #D9B76C 35%, #FFF1C7 50%, #C5A059 70%, #7C5819 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 0.14em;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- رأس الصفحة الملكي -->
+    <header class="bg-charcoal text-white border-b border-gold/35 sticky top-0 z-30 shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 py-4 text-center">
+            <div class="flex items-center justify-center gap-3 mb-1">
+                <span class="h-[1px] w-8 sm:w-16 bg-gradient-to-l from-gold to-transparent"></span>
+                <i class="fa-solid fa-crown text-gold text-sm sm:text-base"></i>
+                <span class="text-[10px] sm:text-xs tracking-[0.28em] uppercase text-gold-light font-semibold">Haute Couture</span>
+                <i class="fa-solid fa-crown text-gold text-sm sm:text-base"></i>
+                <span class="h-[1px] w-8 sm:w-16 bg-gradient-to-r from-gold to-transparent"></span>
+            </div>
+
+            <h1 class="royal-title text-2xl sm:text-4xl font-extrabold leading-tight">
+                Najma Caftan
+            </h1>
+
+            <p class="text-[11px] sm:text-xs text-stone-300 mt-1 tracking-wide">
+                caftan by hasna • أكادير - إنزكان • قياس وحجز مباشر عبر واتساب
+            </p>
+        </div>
+    </header>
+
+    <!-- البحث والفلترة -->
+    <section class="max-w-5xl mx-auto w-full px-3 sm:px-4 pt-4 pb-2">
+        <div class="relative mb-3">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="ابحثي بالاسم، اللون، أو الكود (مثلاً: T12)..."
+                class="w-full bg-white border border-gold/30 rounded-full py-2.5 pr-10 pl-4 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition shadow-sm"
+            >
+            <i class="fa-solid fa-magnifying-glass text-gold absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+        </div>
+
+        <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
+            <button data-category="all" class="filter-btn active flex-shrink-0 px-4 py-2 rounded-full text-sm font-bold transition bg-gold text-white shadow-sm">الكل</button>
+            <button data-category="takchita" class="filter-btn flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition bg-white text-charcoal border border-gold/30 hover:border-gold">تكاشط</button>
+            <button data-category="caftan" class="filter-btn flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition bg-white text-charcoal border border-gold/30 hover:border-gold">قفاطن</button>
+            <button data-category="bridal" class="filter-btn flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition bg-white text-charcoal border border-gold/30 hover:border-gold">لباس العروس</button>
+            <button data-category="girls" class="filter-btn flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition bg-white text-charcoal border border-gold/30 hover:border-gold">بنات صغار</button>
+        </div>
+
+        <div id="colorFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 pb-2 text-xs">
+            <span class="text-gray-500 flex-shrink-0 ml-1"><i class="fa-solid fa-palette text-gold ml-1"></i> اللون:</span>
+            <button data-color="all" class="color-btn active flex-shrink-0 px-2.5 py-1 rounded-full bg-charcoal text-white font-medium transition">الكل</button>
+            <button data-color="أخضر" class="color-btn flex-shrink-0 px-2.5 py-1 rounded-full bg-white border border-gray-200 flex items-center gap-1.5 hover:border-gold transition">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-700 inline-block"></span> أخضر
+            </button>
+            <button data-color="ذهبي" class="color-btn flex-shrink-0 px-2.5 py-1 rounded-full bg-white border border-gray-200 flex items-center gap-1.5 hover:border-gold transition">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> ذهبي
+            </button>
+            <button data-color="أبيض" class="color-btn flex-shrink-0 px-2.5 py-1 rounded-full bg-white border border-gray-200 flex items-center gap-1.5 hover:border-gold transition">
+                <span class="w-2.5 h-2.5 rounded-full bg-gray-100 border border-gray-300 inline-block"></span> أبيض
+            </button>
+            <button data-color="بوردو" class="color-btn flex-shrink-0 px-2.5 py-1 rounded-full bg-white border border-gray-200 flex items-center gap-1.5 hover:border-gold transition">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-900 inline-block"></span> بوردو
+            </button>
+            <button data-color="أزرق" class="color-btn flex-shrink-0 px-2.5 py-1 rounded-full bg-white border border-gray-200 flex items-center gap-1.5 hover:border-gold transition">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-800 inline-block"></span> أزرق
+            </button>
+        </div>
+    </section>
+
+    <!-- شبكة المنتجات -->
+    <main class="max-w-5xl mx-auto w-full px-3 sm:px-4 py-3 flex-grow">
+        <div id="dressesGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+
+        <div id="noResults" class="hidden text-center py-16 bg-white rounded-2xl border border-gold/20 mt-4">
+            <i class="fa-regular fa-face-frown text-4xl text-gold/60 mb-3"></i>
+            <p class="text-gray-700 font-bold">عذراً، لم نجد أي لباس مطابق لبحثك.</p>
+            <button onclick="resetFilters()" class="mt-3 text-sm text-gold-dark underline font-medium">عرض جميع الموديلات</button>
+        </div>
+    </main>
+
+    <!-- شروط الكراء -->
+    <section class="max-w-5xl mx-auto w-full px-3 sm:px-4 py-8">
+        <div class="bg-white rounded-2xl border border-gold/30 p-5 sm:p-7 shadow-sm">
+            <h2 class="text-lg sm:text-xl font-bold text-charcoal text-center mb-5 flex items-center justify-center gap-2">
+                <span class="w-8 h-[1px] bg-gold"></span>
+                <span>شروط الكراء البسيطة</span>
+                <span class="w-8 h-[1px] bg-gold"></span>
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                <div class="p-3 rounded-xl bg-cream/70">
+                    <div class="w-10 h-10 rounded-full bg-gold/15 text-gold flex items-center justify-center mx-auto mb-2 text-lg">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <h3 class="font-bold text-sm mb-1">الحجز بالتسبيق</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">يتم تأكيد حجز اللباس لمناسبتك بدفع تسبيق بسيط عند الاختيار.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-cream/70">
+                    <div class="w-10 h-10 rounded-full bg-gold/15 text-gold flex items-center justify-center mx-auto mb-2 text-lg">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <h3 class="font-bold text-sm mb-1">ضمانة الكراء</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">تسليم نسخة من بطاقة التعريف الوطنية أو ضمانة رمزية تسترجع عند الإرجاع.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-cream/70">
+                    <div class="w-10 h-10 rounded-full bg-gold/15 text-gold flex items-center justify-center mx-auto mb-2 text-lg">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                    <h3 class="font-bold text-sm mb-1">مدة الكراء (3 أيام)</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">تأخذين اللباس يوماً قبل المناسبة، وتقومين بإرجاعه في اليوم الموالي.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- معلومات المحل -->
+    <footer class="bg-charcoal text-white mt-4">
+        <div class="max-w-5xl mx-auto px-4 py-8 text-center sm:text-right">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                <div>
+                    <h2 class="text-xl font-bold text-gold mb-3 flex items-center justify-center sm:justify-start gap-2">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Najma Caftan • القياس (Essayage)
+                    </h2>
+                    <p class="text-sm text-gray-300 mb-2 leading-relaxed">
+                        <i class="fa-solid fa-map-pin text-gold ml-1.5"></i>
+                        أكادير - إنزكان • بيع وتوجيه قفاطن وإكسسوارات
+                    </p>
+                    <p class="text-sm text-gray-300 mb-4">
+                        <i class="fa-brands fa-whatsapp text-gold ml-1.5"></i>
+                        واتساب: 06 58 16 09 86
+                    </p>
+                </div>
+                <div class="flex flex-col sm:items-end justify-center gap-3">
+                    <a
+                        href="https://maps.google.com/?q=Inzgane,Agadir,Morocco"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold px-6 py-3 rounded-xl transition shadow-md w-full sm:w-auto"
+                    >
+                        <i class="fa-solid fa-map-location-dot text-lg"></i>
+                        <span>فتح الموقع على Google Maps</span>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-6 pt-4 text-center text-xs text-gray-400">
+                © 2026 Najma Caftan (caftan by hasna). جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر واتساب العائم -->
+    <a
+        id="floatingWhatsapp"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="تواصلي معنا عبر واتساب"
+        class="fixed bottom-5 left-5 z-40 w-14 h-14 bg-whatsapp hover:bg-green-600 text-white rounded-full shadow-xl flex items-center justify-center text-3xl transition-transform hover:scale-110 active:scale-95"
+    >
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- النافذة المنبثقة -->
+    <div id="dressModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5">
+        <div onclick="closeModal()" class="absolute inset-0 bg-black/65 backdrop-blur-sm transition-opacity"></div>
+
+        <div class="animate-modal relative bg-white w-full max-w-lg max-h-[92vh] rounded-2xl shadow-2xl overflow-y-auto z-10 flex flex-col">
+            <button
+                onclick="closeModal()"
+                aria-label="إغلاق"
+                class="absolute top-3 left-3 z-20 w-9 h-9 rounded-full bg-white/90 text-charcoal shadow-md flex items-center justify-center hover:bg-gray-100 transition"
+            >
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="relative w-full aspect-[4/4] sm:aspect-[4/3] bg-gray-100 flex-shrink-0 overflow-hidden">
+                <img id="modalImage" src="" alt="" class="w-full h-full object-cover transition-opacity duration-300">
+                <span id="modalBadge" class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold shadow-sm"></span>
+
+                <button id="prevImgBtn" onclick="changeSlide(-1)" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <button id="nextImgBtn" onclick="changeSlide(1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <div id="sliderDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/30 px-2.5 py-1 rounded-full"></div>
+            </div>
+
+            <div class="p-4 sm:p-6 space-y-4">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <span id="modalCode" class="text-xs font-bold text-gold bg-gold/10 px-2 py-0.5 rounded-md inline-block mb-1"></span>
+                        <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-charcoal"></h3>
+                    </div>
+                    <div class="text-left flex-shrink-0">
+                        <span class="text-xs text-gray-500 block">ثمن الكراء</span>
+                        <span id="modalPrice" class="text-lg sm:text-xl font-extrabold text-gold-dark"></span>
+                    </div>
+                </div>
+
+                <div class="bg-cream rounded-xl p-3.5 space-y-2.5 text-sm border border-gold/20">
+                    <div class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-gem text-gold mt-1 w-4 text-center"></i>
+                        <div><span class="font-bold text-charcoal">الثوب والخدمة: </span><span id="modalFabric" class="text-gray-700"></span></div>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-ruler-combined text-gold mt-1 w-4 text-center"></i>
+                        <div><span class="font-bold text-charcoal">المقاس (Taille): </span><span id="modalSize" class="text-gray-700"></span></div>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-bag-shopping text-gold mt-1 w-4 text-center"></i>
+                        <div><span class="font-bold text-charcoal">المرفقات: </span><span id="modalIncludes" class="text-gray-700"></span></div>
+                    </div>
+                </div>
+
+                <a id="modalWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-green-600 text-white font-bold py-3.5 rounded-xl shadow-lg transition active:scale-98 text-base">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span id="modalWaText">احجزي الآن عبر واتساب</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const WHATSAPP_NUMBER = "212658160986";
+        const SHEET_CSV_URL = "";
+
+        const fallbackDresses = [
+            {
+                id: 1,
+                code: "T12",
+                title: "تكشيطة ملكية خضراء",
+                category: "takchita",
+                color: "أخضر",
+                price: 600,
+                status: "جديد",
+                fabric: "ثوب موبرة حريرية مع خدمة المعلم وسفيفة صم حر",
+                size: "S - M - L (ستاندار بالحزام)",
+                includes: "المضمة الذهبية + الشال المطابق",
+                images: [
+                    "https://placehold.co/600x800/064E3B/D9BD82?text=Najma+Caftan+T12",
+                    "https://placehold.co/600x800/065F46/FAF7F2?text=Back+View"
+                ]
+            },
+            {
+                id: 2,
+                code: "C05",
+                title: "قفطان جوهرة ذهبي راقي",
+                category: "caftan",
+                color: "ذهبي",
+                price: 350,
+                status: "محجوزة",
+                fabric: "ثوب جوهرة مغربي أصلي مع طرز الرباطي باليد",
+                size: "M - L - XL",
+                includes: "حزام تقليدي من نفس الثوب",
+                images: [
+                    "https://placehold.co/600x800/92400E/FAF7F2?text=Caftan+C05"
+                ]
+            }
+        ];
+
+        let dressesData = [...fallbackDresses];
+        let activeCategory = "all";
+        let activeColor = "all";
+        let searchQuery = "";
+        let currentDress = null;
+        let currentSlide = 0;
+
+        const isBusy = (s) => /محجوز|busy|booked/i.test(String(s || ""));
+
+        function normalizeCategory(val) {
+            const v = String(val || "").trim().toLowerCase();
+            if (["takchita", "تكاشط", "تكشيطة"].includes(v)) return "takchita";
+            if (["caftan", "قفاطن", "قفطان"].includes(v)) return "caftan";
+            if (["bridal", "عروس", "لباس العروس"].includes(v)) return "bridal";
+            if (["girls", "بنات", "بنات صغار", "أميرات"].includes(v)) return "girls";
+            return v || "takchita";
+        }
+
+        function parseCSV(text) {
+            const rows = [];
+            let row = [], cell = "", inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                const ch = text[i], next = text[i + 1];
+                if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+                else if (ch === '"') { inQuotes = !inQuotes; }
+                else if (ch === "," && !inQuotes) { row.push(cell.trim()); cell = ""; }
+                else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+                    if (ch === "\r" && next === "\n") i++;
+                    row.push(cell.trim());
+                    if (row.some(Boolean)) rows.push(row);
+                    row = []; cell = "";
+                } else { cell += ch; }
+            }
+            if (cell.length || row.length) {
+                row.push(cell.trim());
+                if (row.some(Boolean)) rows.push(row);
+            }
+            if (rows.length < 2) return [];
+
+            const headers = rows[0].map(h => h.toLowerCase().trim());
+            return rows.slice(1).map((cols, idx) => {
+                const obj = {};
+                headers.forEach((h, i) => { obj[h] = cols[i] || ""; });
+                const imgs = (obj.images || "").split(/[|,\n]/).map(s => s.trim()).filter(Boolean);
+                const priceNum = Number(String(obj.price || "").replace(/[^\d.]/g, ""));
+                return {
