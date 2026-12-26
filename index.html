@@ -1,570 +1,909 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Najma Caftan | لكراء وبيع أرقى التكاشط والقفاطن</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قفطان نجمة | Najma Caftan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0912;
+      --bg-2: #1a0e20;
+      --gold: #d6ad46;
+      --gold-soft: #f7e7b7;
+      --ivory: #fcf7ee;
+      --muted: #c9b9a6;
+      --card: #190d1d;
+      --line: rgba(214, 173, 70, 0.28);
+      --crimson: #d91e36;
+      --wa: #18a957;
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Tajawal', sans-serif;
+      color: var(--ivory);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(214, 173, 70, 0.16), transparent 46%),
+        radial-gradient(circle at 88% 20%, rgba(145, 38, 86, 0.16), transparent 45%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 60%, #0b060d 100%);
+      min-height: 100vh;
+    }
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    /* هيدر ولوغو مصغر ومضغوط */
+    .logo-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 14px 14px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(35, 15, 43, 0.9), rgba(15, 9, 18, 0.96));
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        tajawal: ['Tajawal', 'sans-serif'],
-                        royal: ['Cinzel', 'Tajawal', 'serif'],
-                    },
-                    colors: {
-                        cream: '#FAF7F2',
-                        gold: { DEFAULT: '#C5A059', light: '#E6CC92', dark: '#9B7632' },
-                        charcoal: '#1A1614',
-                        whatsapp: '#25D366',
-                    }
-                }
-            }
-        }
-    </script>
+    .royal-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #fff1c2, var(--gold), #7e5912);
+      box-shadow: 0 8px 22px rgba(214, 173, 70, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-    <style>
-        body {
-            font-family: 'Tajawal', sans-serif;
-            background-color: #FAF7F2;
-            color: #1A1614;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .royal-logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at top, #2d1435, #120815);
+      border: 1px solid rgba(247, 231, 183, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+    }
 
-        @keyframes modalFadeIn {
-            from { opacity: 0; transform: translateY(20px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .animate-modal { animation: modalFadeIn 0.25s ease-out forwards; }
+    .logo-crown {
+      font-size: 0.56rem;
+      color: var(--gold-soft);
+      line-height: 1;
+    }
 
-        .royal-title {
-            font-family: 'Cinzel', 'Tajawal', serif;
-            background: linear-gradient(120deg, #8F6924 0%, #D9B76C 35%, #FFF1C7 50%, #C5A059 70%, #7C5819 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            letter-spacing: 0.14em;
-        }
-    </style>
+    .logo-name {
+      font-family: 'Amiri', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--gold-soft);
+    }
+
+    .logo-nc {
+      font-size: 0.45rem;
+      letter-spacing: 1px;
+      color: var(--gold);
+      margin-top: 1px;
+    }
+
+    .brand-sub {
+      margin-top: 6px;
+      font-weight: 700;
+      color: var(--ivory);
+      font-size: 0.86rem;
+      line-height: 1.2;
+    }
+
+    .brand-handle {
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 14px 48px;
+    }
+
+    /* الكبار والصغار طوال حتى اللخر والنشطة ذهبية */
+    .audience-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .aud-chip {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: rgba(25, 13, 29, 0.92);
+      color: var(--ivory);
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      font-size: 1.22rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .aud-chip.active {
+      background: linear-gradient(135deg, #fff1c2, var(--gold), #a57a1c);
+      color: #160c14;
+      border-color: var(--gold-soft);
+      box-shadow: 0 8px 24px rgba(214, 173, 70, 0.35);
+    }
+
+    /* شريط أنواع القفطان قابل للسحب في سطر واحد (بدون بحث) */
+    .style-scroller-wrap {
+      padding: 8px 10px;
+      border-radius: 16px;
+      background: rgba(25, 13, 29, 0.86);
+      border: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+
+    .style-scroller {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .style-scroller::-webkit-scrollbar { display: none; }
+
+    .style-item {
+      flex: 0 0 auto;
+      border: 1px solid rgba(214, 173, 70, 0.34);
+      background: rgba(16, 8, 20, 0.85);
+      color: var(--ivory);
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-family: 'Amiri', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s ease;
+    }
+
+    .style-item.active {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: #180d18;
+      border-color: var(--gold-soft);
+    }
+
+    /* مربعات القفطان */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-soft);
+    }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #28142e;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card.reserved .thumb img {
+      filter: brightness(0.66) saturate(0.75);
+    }
+
+    .reserved-tag {
+      position: absolute;
+      top: 16px;
+      right: -40px;
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 52px;
+      transform: rotate(35deg);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .card-body {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-name {
+      margin: 0;
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      color: var(--ivory);
+      cursor: pointer;
+    }
+
+    .meta-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+    }
+
+    .price { color: var(--gold-soft); font-weight: 800; }
+
+    .size {
+      background: rgba(214, 173, 70, 0.16);
+      border: 1px solid rgba(214, 173, 70, 0.4);
+      color: var(--gold-soft);
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .open-btn {
+      margin-top: auto;
+      border: 1px solid var(--line);
+      background: rgba(214, 173, 70, 0.12);
+      color: var(--gold-soft);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 14px;
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      display: none;
+    }
+
+    /* الفوتر لتحت */
+    .site-footer {
+      margin-top: 38px;
+      padding: 24px 16px 32px;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      background: rgba(12, 6, 15, 0.92);
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.9;
+    }
+
+    /* نافذة العرض الشفافة */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 4, 11, 0.72);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 150;
+    }
+    .lightbox.open { display: flex; }
+
+    .lightbox-box {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      background: rgba(25, 13, 30, 0.88);
+      border: 1px solid rgba(214, 173, 70, 0.5);
+      border-radius: 24px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .gallery-stage {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.35);
+      aspect-ratio: 4 / 5;
+    }
+    .gallery-stage img { width: 100%; height: 100%; object-fit: contain; }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(15, 9, 18, 0.72);
+      color: var(--gold-soft);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+    .nav-arrow.prev { right: 10px; }
+    .nav-arrow.next { left: 10px; }
+
+    .thumbs-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .thumbs-row img {
+      width: 52px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.7;
+    }
+    .thumbs-row img.active { border-color: var(--gold-soft); opacity: 1; }
+
+    .mode-row { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+    .mode-chip {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ivory);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-chip.active { background: var(--gold); color: #160c14; }
+
+    .wa-cta {
+      display: block;
+      margin-top: 12px;
+      padding: 13px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #139249, var(--wa));
+    }
+
+    /* زر واتساب نابض في القنت لتحت */
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 120;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: #fff;
+      background: linear-gradient(135deg, #149a4d, #25d366);
+      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.75);
+      animation: waPulse 1.8s infinite;
+    }
+
+    @keyframes waPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.8), 0 10px 24px rgba(0, 0, 0, 0.45);
+        filter: brightness(1);
+      }
+      50% {
+        box-shadow: 0 0 0 14px rgba(37, 211, 102, 0), 0 12px 28px rgba(37, 211, 102, 0.55);
+        filter: brightness(1.18);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 10px 24px rgba(0, 0, 0, 0.45);
+        filter: brightness(1);
+      }
+    }
+
+    /* نقطة إدارة مخبية */
+    .secret-dot {
+      position: fixed;
+      left: 14px;
+      bottom: 14px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.24;
+      border: none;
+      cursor: pointer;
+      z-index: 90;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 3, 9, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 180;
+    }
+    .modal-bg.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #1b0e20;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .span-2 { grid-column: 1 / -1; }
+
+    .modal-card input, .modal-card select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #100713;
+      color: var(--ivory);
+      font-family: inherit;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-gold { background: var(--gold); color: #160c14; }
+    .btn-dark { background: rgba(255,255,255,0.08); color: var(--ivory); }
+    .btn-red { background: rgba(217,30,54,0.22); color: #ff92a1; }
+
+    .row-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      margin-top: 8px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
+  <header class="logo-header">
+    <div class="royal-logo">
+      <div class="royal-logo-inner">
+        <span class="logo-crown">✦ ♛ ✦</span>
+        <span class="logo-name">قفطان نجمة</span>
+        <span class="logo-nc">NAJMA</span>
+      </div>
+    </div>
+    <div class="brand-sub">caftan by hasna</div>
+    <div class="brand-handle">@najma_caftan_l</div>
+  </header>
 
-    <!-- رأس الصفحة الملكي (بدون صورة) -->
-    <header class="bg-charcoal text-white border-b border-gold/35 sticky top-0 z-30 shadow-lg">
-        <div class="max-w-5xl mx-auto px-4 py-4 text-center">
-            <div class="flex items-center justify-center gap-3 mb-1">
-                <span class="h-[1px] w-8 sm:w-16 bg-gradient-to-l from-gold to-transparent"></span>
-                <i class="fa-solid fa-crown text-gold text-sm sm:text-base"></i>
-                <span class="text-[10px] sm:text-xs tracking-[0.28em] uppercase text-gold-light font-semibold">Haute Couture</span>
-                <i class="fa-solid fa-crown text-gold text-sm sm:text-base"></i>
-                <span class="h-[1px] w-8 sm:w-16 bg-gradient-to-r from-gold to-transparent"></span>
-            </div>
-
-            <h1 class="royal-title text-2xl sm:text-4xl font-extrabold leading-tight">
-                Najma Caftan
-            </h1>
-
-            <p class="text-[11px] sm:text-xs text-stone-300 mt-1 tracking-wide">
-                caftan by hasna • أكادير - إنزكان • قياس وحجز مباشر عبر واتساب
-            </p>
-        </div>
-    </header>
-
-    <!-- البحث والفلترة -->
-    <section class="max-w-5xl mx-auto w-full px-3 sm:px-4 pt-4 pb-2">
-        <div class="relative mb-3">
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="ابحثي بالاسم، اللون، أو الكود (مثلاً: T12)..."
-                class="w-full bg-white border border-gold/30 rounded-full py-2.5 pr-10 pl-4 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition shadow-sm"
-            >
-            <i class="fa-solid fa-magnifying-glass text-gold absolute right-3.5 top-1/2 -translate-y-1/2"></i>
-        </div>
-
-        <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
-            <button data-category="all" class="filter-btn active flex-shrink-0 px-4 py-2 rounded-full text-sm font-bold transition bg-gold text-white shadow-sm">الكل</button>
-            <button data-category="takchita" class="filter-btn flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition bg-white text-charcoal border border-gold/30 hover:border-gold">تكاشط</button>
-            <button data-category="caftan" class="filter-btn flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition bg-white text-charcoal border border-gold/30 hover:border-gold">قفاطن</button>
-            <button data-category="bridal" class="filter-btn flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition bg-white text-charcoal border border-gold/30 hover:border-gold">لباس العروس</button>
-            <button data-category="girls" class="filter-btn flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition bg-white text-charcoal border border-gold/30 hover:border-gold">بنات صغار</button>
-        </div>
-
-        <div id="colorFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 pb-2 text-xs">
-            <span class="text-gray-500 flex-shrink-0 ml-1"><i class="fa-solid fa-palette text-gold ml-1"></i> اللون:</span>
-            <button data-color="all" class="color-btn active flex-shrink-0 px-2.5 py-1 rounded-full bg-charcoal text-white font-medium transition">الكل</button>
-            <button data-color="أخضر" class="color-btn flex-shrink-0 px-2.5 py-1 rounded-full bg-white border border-gray-200 flex items-center gap-1.5 hover:border-gold transition">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-700 inline-block"></span> أخضر
-            </button>
-            <button data-color="ذهبي" class="color-btn flex-shrink-0 px-2.5 py-1 rounded-full bg-white border border-gray-200 flex items-center gap-1.5 hover:border-gold transition">
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> ذهبي
-            </button>
-            <button data-color="أبيض" class="color-btn flex-shrink-0 px-2.5 py-1 rounded-full bg-white border border-gray-200 flex items-center gap-1.5 hover:border-gold transition">
-                <span class="w-2.5 h-2.5 rounded-full bg-gray-100 border border-gray-300 inline-block"></span> أبيض
-            </button>
-            <button data-color="بوردو" class="color-btn flex-shrink-0 px-2.5 py-1 rounded-full bg-white border border-gray-200 flex items-center gap-1.5 hover:border-gold transition">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-900 inline-block"></span> بوردو
-            </button>
-            <button data-color="أزرق" class="color-btn flex-shrink-0 px-2.5 py-1 rounded-full bg-white border border-gray-200 flex items-center gap-1.5 hover:border-gold transition">
-                <span class="w-2.5 h-2.5 rounded-full bg-blue-800 inline-block"></span> أزرق
-            </button>
-        </div>
-
-        <div id="sheetNotice" class="hidden mt-2 text-xs bg-amber-50 border border-gold/30 text-amber-900 rounded-xl px-3 py-2"></div>
-    </section>
-
-    <!-- شبكة المنتجات -->
-    <main class="max-w-5xl mx-auto w-full px-3 sm:px-4 py-3 flex-grow">
-        <div id="dressesGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
-
-        <div id="noResults" class="hidden text-center py-16 bg-white rounded-2xl border border-gold/20 mt-4">
-            <i class="fa-regular fa-face-frown text-4xl text-gold/60 mb-3"></i>
-            <p class="text-gray-700 font-bold">عذراً، لم نجد أي لباس مطابق لبحثك.</p>
-            <button onclick="resetFilters()" class="mt-3 text-sm text-gold-dark underline font-medium">عرض جميع الموديلات</button>
-        </div>
-    </main>
-
-    <!-- شروط الكراء -->
-    <section class="max-w-5xl mx-auto w-full px-3 sm:px-4 py-8">
-        <div class="bg-white rounded-2xl border border-gold/30 p-5 sm:p-7 shadow-sm">
-            <h2 class="text-lg sm:text-xl font-bold text-charcoal text-center mb-5 flex items-center justify-center gap-2">
-                <span class="w-8 h-[1px] bg-gold"></span>
-                <span>شروط الكراء البسيطة</span>
-                <span class="w-8 h-[1px] bg-gold"></span>
-            </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-                <div class="p-3 rounded-xl bg-cream/70">
-                    <div class="w-10 h-10 rounded-full bg-gold/15 text-gold flex items-center justify-center mx-auto mb-2 text-lg">
-                        <i class="fa-solid fa-calendar-check"></i>
-                    </div>
-                    <h3 class="font-bold text-sm mb-1">الحجز بالتسبيق</h3>
-                    <p class="text-xs text-gray-600 leading-relaxed">يتم تأكيد حجز اللباس لمناسبتك بدفع تسبيق بسيط عند الاختيار.</p>
-                </div>
-                <div class="p-3 rounded-xl bg-cream/70">
-                    <div class="w-10 h-10 rounded-full bg-gold/15 text-gold flex items-center justify-center mx-auto mb-2 text-lg">
-                        <i class="fa-solid fa-id-card"></i>
-                    </div>
-                    <h3 class="font-bold text-sm mb-1">ضمانة الكراء</h3>
-                    <p class="text-xs text-gray-600 leading-relaxed">تسليم نسخة من بطاقة التعريف الوطنية أو ضمانة رمزية تسترجع عند الإرجاع.</p>
-                </div>
-                <div class="p-3 rounded-xl bg-cream/70">
-                    <div class="w-10 h-10 rounded-full bg-gold/15 text-gold flex items-center justify-center mx-auto mb-2 text-lg">
-                        <i class="fa-solid fa-clock-rotate-left"></i>
-                    </div>
-                    <h3 class="font-bold text-sm mb-1">مدة الكراء (3 أيام)</h3>
-                    <p class="text-xs text-gray-600 leading-relaxed">تأخذين اللباس يوماً قبل المناسبة، وتقومين بإرجاعه في اليوم الموالي.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- معلومات المحل -->
-    <footer class="bg-charcoal text-white mt-4">
-        <div class="max-w-5xl mx-auto px-4 py-8 text-center sm:text-right">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-                <div>
-                    <h2 class="text-xl font-bold text-gold mb-3 flex items-center justify-center sm:justify-start gap-2">
-                        <i class="fa-solid fa-location-dot"></i>
-                        Najma Caftan • القياس (Essayage)
-                    </h2>
-                    <p class="text-sm text-gray-300 mb-2 leading-relaxed">
-                        <i class="fa-solid fa-map-pin text-gold ml-1.5"></i>
-                        أكادير - إنزكان • بيع وتوجيه قفاطن وإكسسوارات
-                    </p>
-                    <p class="text-sm text-gray-300 mb-4">
-                        <i class="fa-brands fa-whatsapp text-gold ml-1.5"></i>
-                        واتساب: 06 58 16 09 86
-                    </p>
-                </div>
-                <div class="flex flex-col sm:items-end justify-center gap-3">
-                    <a
-                        href="https://maps.google.com/?q=Inzgane,Agadir,Morocco"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold px-6 py-3 rounded-xl transition shadow-md w-full sm:w-auto"
-                    >
-                        <i class="fa-solid fa-map-location-dot text-lg"></i>
-                        <span>فتح الموقع على Google Maps</span>
-                    </a>
-                </div>
-            </div>
-            <div class="border-t border-white/10 mt-6 pt-4 text-center text-xs text-gray-400">
-                © 2026 Najma Caftan (caftan by hasna). جميع الحقوق محفوظة.
-            </div>
-        </div>
-    </footer>
-
-    <!-- زر واتساب العائم -->
-    <a
-        id="floatingWhatsapp"
-        href="#"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="تواصلي معنا عبر واتساب"
-        class="fixed bottom-5 left-5 z-40 w-14 h-14 bg-whatsapp hover:bg-green-600 text-white rounded-full shadow-xl flex items-center justify-center text-3xl transition-transform hover:scale-110 active:scale-95"
-    >
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
-
-    <!-- النافذة المنبثقة -->
-    <div id="dressModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5">
-        <div onclick="closeModal()" class="absolute inset-0 bg-black/65 backdrop-blur-sm transition-opacity"></div>
-
-        <div class="animate-modal relative bg-white w-full max-w-lg max-h-[92vh] rounded-2xl shadow-2xl overflow-y-auto z-10 flex flex-col">
-            <button
-                onclick="closeModal()"
-                aria-label="إغلاق"
-                class="absolute top-3 left-3 z-20 w-9 h-9 rounded-full bg-white/90 text-charcoal shadow-md flex items-center justify-center hover:bg-gray-100 transition"
-            >
-                <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
-
-            <div class="relative w-full aspect-[4/4] sm:aspect-[4/3] bg-gray-100 flex-shrink-0 overflow-hidden">
-                <img id="modalImage" src="" alt="" class="w-full h-full object-cover transition-opacity duration-300">
-                <span id="modalBadge" class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold shadow-sm"></span>
-
-                <button id="prevImgBtn" onclick="changeSlide(-1)" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center transition">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
-                <button id="nextImgBtn" onclick="changeSlide(1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center transition">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-
-                <div id="sliderDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/30 px-2.5 py-1 rounded-full"></div>
-            </div>
-
-            <div class="p-4 sm:p-6 space-y-4">
-                <div class="flex items-start justify-between gap-2">
-                    <div>
-                        <span id="modalCode" class="text-xs font-bold text-gold bg-gold/10 px-2 py-0.5 rounded-md inline-block mb-1"></span>
-                        <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-charcoal"></h3>
-                    </div>
-                    <div class="text-left flex-shrink-0">
-                        <span class="text-xs text-gray-500 block">ثمن الكراء</span>
-                        <span id="modalPrice" class="text-lg sm:text-xl font-extrabold text-gold-dark"></span>
-                    </div>
-                </div>
-
-                <div class="bg-cream rounded-xl p-3.5 space-y-2.5 text-sm border border-gold/20">
-                    <div class="flex items-start gap-2.5">
-                        <i class="fa-solid fa-gem text-gold mt-1 w-4 text-center"></i>
-                        <div><span class="font-bold text-charcoal">الثوب والخدمة: </span><span id="modalFabric" class="text-gray-700"></span></div>
-                    </div>
-                    <div class="flex items-start gap-2.5">
-                        <i class="fa-solid fa-ruler-combined text-gold mt-1 w-4 text-center"></i>
-                        <div><span class="font-bold text-charcoal">المقاس (Taille): </span><span id="modalSize" class="text-gray-700"></span></div>
-                    </div>
-                    <div class="flex items-start gap-2.5">
-                        <i class="fa-solid fa-bag-shopping text-gold mt-1 w-4 text-center"></i>
-                        <div><span class="font-bold text-charcoal">المرفقات: </span><span id="modalIncludes" class="text-gray-700"></span></div>
-                    </div>
-                </div>
-
-                <a id="modalWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-green-600 text-white font-bold py-3.5 rounded-xl shadow-lg transition active:scale-98 text-base">
-                    <i class="fa-brands fa-whatsapp text-2xl"></i>
-                    <span id="modalWaText">احجزي الآن عبر واتساب</span>
-                </a>
-            </div>
-        </div>
+  <main class="wrap">
+    <!-- الكبار والصغار طوال حتى اللخر -->
+    <div class="audience-row">
+      <button class="aud-chip active" data-audience="adults">الكبار</button>
+      <button class="aud-chip" data-audience="kids">الصغار</button>
     </div>
 
-    <script>
-        // 1) رقم واتساب Najma Caftan (0658160986)
-        const WHATSAPP_NUMBER = "212658160986";
+    <!-- شريط أنواع القفطان قابل للسحب (بدون بحث) -->
+    <section class="style-scroller-wrap">
+      <div class="style-scroller" id="styleScroller">
+        <button class="style-item active" data-style="أمازيغي">أمازيغي</button>
+        <button class="style-item" data-style="مغربي تقليدي">مغربي تقليدي</button>
+        <button class="style-item" data-style="عصري ملكي">عصري ملكي</button>
+        <button class="style-item" data-style="جوهرة">جوهرة</button>
+        <button class="style-item" data-style="تكشيطة">تكشيطة</button>
+      </div>
+    </section>
 
-        // 2) رابط CSV المنشور من Google Sheets (File > Share > Publish to web > CSV)
-        // الأعمدة: code | title | category | color | price | status | fabric | size | includes | images
-        const SHEET_CSV_URL = "";
+    <!-- المربعات -->
+    <section class="grid" id="grid"></section>
+    <div class="empty-state" id="emptyState">لا توجد موديلات في هاد القسم حالياً.</div>
+  </main>
 
-        const fallbackDresses = [
-            {
-                id: 1,
-                code: "T12",
-                title: "تكشيطة ملكية خضراء",
-                category: "takchita",
-                color: "أخضر",
-                price: 600,
-                status: "جديد",
-                fabric: "ثوب موبرة حريرية مع خدمة المعلم وسفيفة صم حر",
-                size: "S - M - L (ستاندار بالحزام)",
-                includes: "المضمة الذهبية + الشال المطابق",
-                images: [
-                    "https://placehold.co/600x800/064E3B/D9BD82?text=Najma+Caftan+T12",
-                    "https://placehold.co/600x800/065F46/FAF7F2?text=Back+View"
-                ]
-            },
-            {
-                id: 2,
-                code: "C05",
-                title: "قفطان جوهرة ذهبي راقي",
-                category: "caftan",
-                color: "ذهبي",
-                price: 350,
-                status: "محجوزة",
-                fabric: "ثوب جوهرة مغربي أصلي مع طرز الرباطي باليد",
-                size: "M - L - XL",
-                includes: "حزام تقليدي من نفس الثوب",
-                images: [
-                    "https://placehold.co/600x800/92400E/FAF7F2?text=Caftan+C05"
-                ]
-            }
-        ];
+  <footer class="site-footer">
+    <div><strong>أكادير - إنزغان</strong> · بيع وتوجيه قفاطين وإكسسوارات</div>
+    <div>واتساب: <strong>0658160986</strong></div>
+  </footer>
 
-        let dressesData = [...fallbackDresses];
-        let activeCategory = "all";
-        let activeColor = "all";
-        let searchQuery = "";
-        let currentDress = null;
-        let currentSlide = 0;
+  <!-- زر واتساب نابض في القنت لتحت -->
+  <a class="wa-float" id="floatingWa" target="_blank" rel="noopener"
+     href="https://wa.me/212658160986?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%82%D9%81%D8%B7%D8%A7%D9%86%20%D9%86%D8%AC%D9%85%D8%A9">
+    <span>واتساب</span>
+  </a>
 
-        const isBusy = (s) => /محجوز|busy|booked/i.test(String(s || ""));
+  <!-- نافذة شفافة لتقليب الصور والطلب -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong id="lbTitle" style="font-family:'Amiri',serif;font-size:1.35rem;color:var(--gold-soft);"></strong>
+        <button class="btn btn-dark" id="closeLightbox">إغلاق</button>
+      </div>
 
-        function normalizeCategory(val) {
-            const v = String(val || "").trim().toLowerCase();
-            if (["takchita", "تكاشط", "تكشيطة"].includes(v)) return "takchita";
-            if (["caftan", "قفاطن", "قفطان"].includes(v)) return "caftan";
-            if (["bridal", "عروس", "لباس العروس"].includes(v)) return "bridal";
-            if (["girls", "بنات", "بنات صغار", "أميرات"].includes(v)) return "girls";
-            return v || "takchita";
-        }
+      <div class="gallery-stage">
+        <img id="lbImg" src="" alt="" />
+        <button class="nav-arrow prev" id="prevImg">‹</button>
+        <button class="nav-arrow next" id="nextImg">›</button>
+      </div>
+      <div class="thumbs-row" id="lbThumbs"></div>
 
-        function parseCSV(text) {
-            const rows = [];
-            let row = [], cell = "", inQuotes = false;
-            for (let i = 0; i < text.length; i++) {
-                const ch = text[i], next = text[i + 1];
-                if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
-                else if (ch === '"') { inQuotes = !inQuotes; }
-                else if (ch === "," && !inQuotes) { row.push(cell.trim()); cell = ""; }
-                else if ((ch === "\n" || ch === "\r") && !inQuotes) {
-                    if (ch === "\r" && next === "\n") i++;
-                    row.push(cell.trim());
-                    if (row.some(Boolean)) rows.push(row);
-                    row = []; cell = "";
-                } else { cell += ch; }
-            }
-            if (cell.length || row.length) {
-                row.push(cell.trim());
-                if (row.some(Boolean)) rows.push(row);
-            }
-            if (rows.length < 2) return [];
+      <p id="lbMeta" style="margin:10px 0 4px;color:var(--muted);"></p>
 
-            const headers = rows[0].map(h => h.toLowerCase().trim());
-            return rows.slice(1).map((cols, idx) => {
-                const obj = {};
-                headers.forEach((h, i) => { obj[h] = cols[i] || ""; });
-                const imgs = (obj.images || "").split(/[|,\n]/).map(s => s.trim()).filter(Boolean);
-                const priceNum = Number(String(obj.price || "").replace(/[^\d.]/g, ""));
-                return {
-                    id: idx + 1,
-                    code: obj.code || `M${idx + 1}`,
-                    title: obj.title || "موديل بدون اسم",
-                    category: normalizeCategory(obj.category),
-                    color: obj.color || "",
-                    price: priceNum || obj.price || "حسب الطلب",
-                    status: obj.status || "متوفرة",
-                    fabric: obj.fabric || "غير محدد",
-                    size: obj.size || "غير محدد",
-                    includes: obj.includes || "حسب الاتفاق",
-                    images: imgs.length ? imgs : fallbackDresses[0].images
-                };
-            });
-        }
+      <div class="mode-row">
+        <button class="mode-chip active" data-mode="شراء">بغيت ناخدو</button>
+        <button class="mode-chip" data-mode="كراء">بغيت نكريه</button>
+      </div>
 
-        function formatPrice(price) {
-            return typeof price === "number" ? `${price} درهم` : price;
-        }
+      <a class="wa-cta" id="lbWaBtn" target="_blank" rel="noopener">طلب عبر واتساب</a>
+    </div>
+  </div>
 
-        function badgeClass(status) {
-            if (isBusy(status)) return "bg-red-600 text-white";
-            if (/جديد|new/i.test(status)) return "bg-gold text-white";
-            return "bg-emerald-700 text-white";
-        }
+  <!-- نقطة إدارة مخبية -->
+  <button class="secret-dot" id="openAdmin" title="إدارة"></button>
 
-        function renderGrid() {
-            const grid = document.getElementById("dressesGrid");
-            const noResults = document.getElementById("noResults");
-            const q = searchQuery.trim().toLowerCase();
+  <!-- نافذة الإدارة -->
+  <div class="modal-bg" id="adminModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;color:var(--gold-soft);">لوحة الإدارة</h3>
+        <button class="btn btn-dark" id="closeAdmin">إغلاق</button>
+      </div>
 
-            const list = dressesData.filter(d => {
-                const catOk = activeCategory === "all" || d.category === activeCategory;
-                const colorOk = activeColor === "all" || d.color.includes(activeColor);
-                const qOk = !q || [d.code, d.title, d.color, d.fabric].some(v => String(v || "").toLowerCase().includes(q));
-                return catOk && colorOk && qOk;
-            });
+      <div id="loginBox">
+        <input type="email" id="emailInput" placeholder="البريد الإلكتروني" style="margin-bottom:10px;" />
+        <input type="password" id="passInput" placeholder="كلمة المرور" style="margin-bottom:10px;" />
+        <button class="btn btn-gold" style="width:100%;" id="loginBtn">دخول</button>
+        <p id="loginMsg" style="color:#ff92a1;font-size:0.88rem;"></p>
+      </div>
 
-            if (!list.length) {
-                grid.innerHTML = "";
-                noResults.classList.remove("hidden");
-                return;
-            }
-            noResults.classList.add("hidden");
+      <div id="panelBox" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span id="whoSpan" style="font-size:0.85rem;color:var(--muted);"></span>
+          <button class="btn btn-red" id="logoutBtn">خروج</button>
+        </div>
 
-            grid.innerHTML = list.map(d => {
-                const busy = isBusy(d.status);
-                const label = busy ? "محجوزة" : (d.status || "متوفرة");
-                return `
-                    <article onclick="openModal('${d.code}')" class="bg-white rounded-2xl border border-gold/20 overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer flex flex-col">
-                        <div class="relative aspect-[3/4] bg-gray-100 overflow-hidden">
-                            <img src="${d.images[0]}" alt="${d.title}" loading="lazy" class="w-full h-full object-cover ${busy ? "grayscale brightness-75" : ""}">
-                            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow ${badgeClass(d.status)}">${label}</span>
-                            <span class="absolute bottom-2 left-2 bg-black/60 text-white text-[11px] font-bold px-2 py-0.5 rounded-md">#${d.code}</span>
-                        </div>
-                        <div class="p-3 flex flex-col flex-grow">
-                            <h3 class="font-bold text-sm text-charcoal line-clamp-1">${d.title}</h3>
-                            <p class="text-[11px] text-gray-500 mt-0.5 line-clamp-1">${d.size}</p>
-                            <div class="mt-auto pt-2 flex items-center justify-between">
-                                <span class="text-sm font-extrabold text-gold-dark">${formatPrice(d.price)}</span>
-                                <span class="text-[11px] text-gray-400">تفاصيل</span>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join("");
-        }
+        <form id="addForm">
+          <div class="grid-2">
+            <input class="span-2" type="text" id="fTitle" required placeholder="اسم القفطان" />
+            <select id="fAudience">
+              <option value="adults">الكبار</option>
+              <option value="kids">الصغار</option>
+            </select>
+            <select id="fStyle">
+              <option value="أمازيغي">أمازيغي</option>
+              <option value="مغربي تقليدي">مغربي تقليدي</option>
+              <option value="عصري ملكي">عصري ملكي</option>
+              <option value="جوهرة">جوهرة</option>
+              <option value="تكشيطة">تكشيطة</option>
+            </select>
+            <input type="text" id="fSize" required placeholder="المقاس (مثال: M / L / XL / XXL)" />
+            <input type="number" id="fPrice" required min="0" placeholder="الثمن (درهم)" />
+            <input type="text" id="fColor" placeholder="اللون (مثال: ذهبي)" />
+            <select id="fReserved">
+              <option value="false">متاح</option>
+              <option value="true">محجوز (أحمر)</option>
+            </select>
+            <input class="span-2" type="file" id="fFiles" accept="image/*" multiple />
+            <input class="span-2" type="url" id="fUrl" placeholder="أو رابط صورة مباشر (اختياري)" />
+          </div>
+          <button class="btn btn-gold" style="width:100%;margin-top:12px;" type="submit">نشر</button>
+        </form>
 
-        function openModal(code) {
-            currentDress = dressesData.find(d => d.code === code);
-            if (!currentDress) return;
-            currentSlide = 0;
+        <div id="adminList" style="margin-top:18px;"></div>
+      </div>
+    </div>
+  </div>
 
-            const busy = isBusy(currentDress.status);
-            document.getElementById("modalCode").textContent = `#${currentDress.code}`;
-            document.getElementById("modalTitle").textContent = currentDress.title;
-            document.getElementById("modalPrice").textContent = formatPrice(currentDress.price);
-            document.getElementById("modalFabric").textContent = currentDress.fabric;
-            document.getElementById("modalSize").textContent = currentDress.size;
-            document.getElementById("modalIncludes").textContent = currentDress.includes;
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, deleteDoc, updateDoc,
+      doc, onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-            const badge = document.getElementById("modalBadge");
-            badge.textContent = busy ? "محجوزة" : (currentDress.status || "متوفرة");
-            badge.className = `absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold shadow-sm ${badgeClass(currentDress.status)}`;
+    const WA_NUMBER = "212658160986";
 
-            const msg = encodeURIComponent(
-                `السلام عليكم Najma Caftan، بغيت نسول على توفر ${currentDress.title} (كود #${currentDress.code}) بثمن ${formatPrice(currentDress.price)}. واش متوفرة فالتاريخ: ... ؟`
-            );
-            const waBtn = document.getElementById("modalWhatsappBtn");
-            waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
-            document.getElementById("modalWaText").textContent = busy
-                ? "محجوزة حالياً — اسألي عن تواريخ أخرى عبر واتساب"
-                : "احجزي الآن عبر واتساب";
+    const firebaseConfig = {
+      apiKey: "PUT_YOUR_API_KEY",
+      authDomain: "PUT_YOUR_AUTH_DOMAIN",
+      projectId: "PUT_YOUR_PROJECT_ID",
+      storageBucket: "PUT_YOUR_STORAGE_BUCKET",
+      messagingSenderId: "PUT_YOUR_SENDER_ID",
+      appId: "PUT_YOUR_APP_ID"
+    };
 
-            renderSlide();
-            const modal = document.getElementById("dressModal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const dressesCol = collection(db, "dresses");
 
-        function renderSlide() {
-            const imgs = currentDress.images;
-            const imgEl = document.getElementById("modalImage");
-            imgEl.src = imgs[currentSlide];
-            imgEl.alt = currentDress.title;
-            imgEl.classList.toggle("grayscale", isBusy(currentDress.status));
-            imgEl.classList.toggle("brightness-75", isBusy(currentDress.status));
+    let items = [];
+    let audience = "adults";
+    let style = "أمازيغي";
+    let activeItem = null;
+    let galleryIdx = 0;
+    let requestMode = "شراء";
 
-            const showNav = imgs.length > 1;
-            document.getElementById("prevImgBtn").classList.toggle("hidden", !showNav);
-            document.getElementById("nextImgBtn").classList.toggle("hidden", !showNav);
+    onSnapshot(query(dressesCol, orderBy("createdAt", "desc")), (snap) => {
+      items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderGrid();
+      renderAdminList();
+    });
 
-            const dots = document.getElementById("sliderDots");
-            dots.classList.toggle("hidden", !showNav);
-            dots.innerHTML = imgs.map((_, i) =>
-                `<button onclick="goSlide(${i})" class="w-2 h-2 rounded-full ${i === currentSlide ? "bg-gold scale-125" : "bg-white/60"}"></button>`
-            ).join("");
-        }
+    function getPhotos(it) {
+      if (Array.isArray(it.images) && it.images.length) return it.images;
+      return it.imageUrl ? [it.imageUrl] : [];
+    }
 
-        function changeSlide(dir) {
-            const len = currentDress.images.length;
-            currentSlide = (currentSlide + dir + len) % len;
-            renderSlide();
-        }
-        function goSlide(i) { currentSlide = i; renderSlide(); }
+    function renderGrid() {
+      const grid = document.getElementById("grid");
+      const empty = document.getElementById("emptyState");
+      grid.innerHTML = "";
 
-        function closeModal() {
-            const modal = document.getElementById("dressModal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
+      const filtered = items.filter(it => {
+        if (it.audience && it.audience !== audience) return false;
+        if (it.style && it.style !== style) return false;
+        return true;
+      });
 
-        function resetFilters() {
-            activeCategory = "all";
-            activeColor = "all";
-            searchQuery = "";
-            document.getElementById("searchInput").value = "";
-            document.querySelectorAll(".filter-btn").forEach((b, i) => {
-                b.className = i === 0
-                    ? "filter-btn active flex-shrink-0 px-4 py-2 rounded-full text-sm font-bold transition bg-gold text-white shadow-sm"
-                    : "filter-btn flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition bg-white text-charcoal border border-gold/30 hover:border-gold";
-            });
-            document.querySelectorAll(".color-btn").forEach((b, i) => {
-                b.className = i === 0
-                    ? "color-btn active flex-shrink-0 px-2.5 py-1 rounded-full bg-charcoal text-white font-medium transition"
-                    : "color-btn flex-shrink-0 px-2.5 py-1 rounded-full bg-white border border-gray-200 flex items-center gap-1.5 hover:border-gold transition";
-            });
-            renderGrid();
-        }
+      empty.style.display = filtered.length ? "none" : "block";
 
-        document.querySelectorAll(".filter-btn").forEach(btn => {
-            btn.addEventListener("click", () => {
-                activeCategory = btn.dataset.category;
-                document.querySelectorAll(".filter-btn").forEach(b => {
-                    b.className = "filter-btn flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition bg-white text-charcoal border border-gold/30 hover:border-gold";
-                });
-                btn.className = "filter-btn active flex-shrink-0 px-4 py-2 rounded-full text-sm font-bold transition bg-gold text-white shadow-sm";
-                renderGrid();
-            });
+      filtered.forEach(it => {
+        const photos = getPhotos(it);
+        const card = document.createElement("article");
+        card.className = `card ${it.reserved ? "reserved" : ""}`;
+        card.innerHTML = `
+          <div class="thumb">
+            ${it.reserved ? `<div class="reserved-tag">محجوز</div>` : ""}
+            <img src="${photos[0] || ""}" alt="${esc(it.title || "")}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-name">${esc(it.title || "قفطان")}</h3>
+            <div class="meta-line">
+              <span class="price">${it.price || 0} د.م</span>
+              <span class="size">${esc(it.size || "-")}</span>
+            </div>
+            <button class="open-btn">عرض الصور والطلب</button>
+          </div>
+        `;
+        card.querySelector(".thumb").addEventListener("click", () => openLightbox(it));
+        card.querySelector(".card-name").addEventListener("click", () => openLightbox(it));
+        card.querySelector(".open-btn").addEventListener("click", () => openLightbox(it));
+        grid.appendChild(card);
+      });
+    }
+
+    function openLightbox(it) {
+      activeItem = it;
+      galleryIdx = 0;
+      document.getElementById("lbTitle").textContent = it.title || "قفطان";
+      document.getElementById("lbMeta").textContent =
+        `${it.audience === "kids" ? "الصغار" : "الكبار"} • ${it.style || ""} • المقاس: ${it.size || "-"} • ${it.price || 0} د.م`;
+      renderGallery();
+      updateWaLink();
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function renderGallery() {
+      if (!activeItem) return;
+      const photos = getPhotos(activeItem);
+      const lbImg = document.getElementById("lbImg");
+      const thumbs = document.getElementById("lbThumbs");
+      lbImg.src = photos[galleryIdx] || "";
+      thumbs.innerHTML = "";
+      photos.forEach((src, i) => {
+        const im = document.createElement("img");
+        im.src = src;
+        if (i === galleryIdx) im.classList.add("active");
+        im.addEventListener("click", () => { galleryIdx = i; renderGallery(); });
+        thumbs.appendChild(im);
+      });
+    }
+
+    function updateWaLink() {
+      if (!activeItem) return;
+      const actionText = requestMode === "كراء" ? "نكريه" : "ناخدو";
+      const text = encodeURIComponent(
+        `السلام عليكم قفطان نجمة (@najma_caftan_l)، بغيت هاد القفطان ${actionText}: ${activeItem.title} | المقاس: ${activeItem.size} | الثمن: ${activeItem.price} درهم`
+      );
+      document.getElementById("lbWaBtn").href = `https://wa.me/${WA_NUMBER}?text=${text}`;
+      document.getElementById("lbWaBtn").textContent =
+        requestMode === "كراء" ? "إرسال طلب الكراء في واتساب" : "إرسال طلب الشراء في واتساب";
+    }
+
+    document.getElementById("prevImg").addEventListener("click", () => {
+      if (!activeItem) return;
+      const len = getPhotos(activeItem).length || 1;
+      galleryIdx = (galleryIdx - 1 + len) % len;
+      renderGallery();
+    });
+    document.getElementById("nextImg").addEventListener("click", () => {
+      if (!activeItem) return;
+      const len = getPhotos(activeItem).length || 1;
+      galleryIdx = (galleryIdx + 1) % len;
+      renderGallery();
+    });
+
+    document.querySelectorAll(".mode-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        requestMode = btn.dataset.mode;
+        updateWaLink();
+      });
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    document.getElementById("closeLightbox").addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+
+    document.querySelectorAll(".aud-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".aud-chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        audience = btn.dataset.audience;
+        renderGrid();
+      });
+    });
+
+    document.querySelectorAll(".style-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".style-item").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        style = btn.dataset.style;
+        renderGrid();
+      });
+    });
+
+    const adminModal = document.getElementById("adminModal");
+    document.getElementById("openAdmin").addEventListener("click", () => adminModal.classList.add("open"));
+    document.getElementById("closeAdmin").addEventListener("click", () => adminModal.classList.remove("open"));
+
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      const email = document.getElementById("emailInput").value.trim();
+      const pass = document.getElementById("passInput").value;
+      const msg = document.getElementById("loginMsg");
+      msg.textContent = "";
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        msg.textContent = e?.code || "معلومات الدخول غير صحيحة.";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      document.getElementById("loginBox").style.display = user ? "none" : "block";
+      document.getElementById("panelBox").style.display = user ? "block" : "none";
+      if (user) document.getElementById("whoSpan").textContent = user.email;
+    });
+
+    async function compressFiles(fileList) {
+      const out = [];
+      for (const file of Array.from(fileList || []).slice(0, 4)) {
+        const dataUrl = await new Promise((res) => {
+          const r = new FileReader();
+          r.onload = () => res(r.result);
+          r.readAsDataURL(file);
         });
-
-        document.querySelectorAll(".color-btn").forEach(btn => {
-            btn.addEventListener("click", () => {
-                activeColor = btn.dataset.color;
-                document.querySelectorAll(".color-btn").forEach(b => {
-                    b.className = "color-btn flex-shrink-0 px-2.5 py-1 rounded-full bg-white border border-gray-200 flex items-center gap-1.5 hover:border-gold transition";
-                });
-                btn.className = "color-btn active flex-shrink-0 px-2.5 py-1 rounded-full bg-charcoal text-white font-medium transition";
-                renderGrid();
-            });
+        const img = await new Promise((res) => {
+          const im = new Image();
+          im.onload = () => res(im);
+          im.src = dataUrl;
         });
+        const canvas = document.createElement("canvas");
+        const scale = Math.min(1, 820 / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        out.push(canvas.toDataURL("image/jpeg", 0.74));
+      }
+      return out;
+    }
 
-        document.getElementById("searchInput").addEventListener("input", (e) => {
-            searchQuery = e.target.value;
-            renderGrid();
-        });
+    document.getElementById("addForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const files = document.getElementById("fFiles").files;
+      const urlVal = document.getElementById("fUrl").value.trim();
+      const images = files.length ? await compressFiles(files) : (urlVal ? [urlVal] : []);
+      if (!images.length) return;
 
-        async function init() {
-            const generalMsg = encodeURIComponent("السلام عليكم Najma Caftan، بغيت نسول على الكتالوج والقياس.");
-            document.getElementById("floatingWhatsapp").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${generalMsg}`;
+      await addDoc(dressesCol, {
+        title: document.getElementById("fTitle").value.trim(),
+        audience: document.getElementById("fAudience").value,
+        style: document.getElementById("fStyle").value,
+        size: document.getElementById("fSize").value.trim(),
+        price: Number(document.getElementById("fPrice").value || 0),
+        color: document.getElementById("fColor").value.trim(),
+        reserved: document.getElementById("fReserved").value === "true",
+        images,
+        imageUrl: images[0],
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+    });
 
-            const notice = document.getElementById("sheetNotice");
-            if (SHEET_CSV_URL) {
-                try {
-                    const sep = SHEET_CSV_URL.includes("?") ? "&" : "?";
-                    const res = await fetch(`${SHEET_CSV_URL}${sep}_t=${Date.now()}`);
-                    const parsed = parseCSV(await res.text());
-                    if (parsed.length) dressesData = parsed;
-                } catch {
-                    notice.textContent = "تعذر قراءة Google Sheets حالياً، يتم عرض نسخة احتياطية.";
-                    notice.classList.remove("hidden");
-                }
-            } else {
-                notice.textContent = "وضع التجربة: عمر SHEET_CSV_URL برابط CSV ديال Google Sheets باش يطلعو الموديلات أوتوماتيكياً.";
-                notice.classList.remove("hidden");
-            }
-            renderGrid();
-        }
+    function renderAdminList() {
+      const box = document.getElementById("adminList");
+      box.innerHTML = "";
+      items.forEach(it => {
+        const row = document.createElement("div");
+        row.className = "row-item";
+        row.innerHTML = `
+          <div>
+            <strong>${esc(it.title || "")}</strong>
+            <div style="font-size:0.8rem;color:var(--muted);">${it.audience === "kids" ? "الصغار" : "الكبار"} • ${esc(it.size || "-")} • ${it.reserved ? "محجوز" : "متاح"}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-dark" data-t="${it.id}">${it.reserved ? "تحرير" : "محجوز"}</button>
+            <button class="btn btn-red" data-d="${it.id}">حذف</button>
+          </div>
+        `;
+        row.querySelector("[data-t]").addEventListener("click", () =>
+          updateDoc(doc(db, "dresses", it.id), { reserved: !it.reserved })
+        );
+        row.querySelector("[data-d]").addEventListener("click", () =>
+          deleteDoc(doc(db, "dresses", it.id))
+        );
+        box.appendChild(row);
+      });
+    }
 
-        init();
-    </script>
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+  </script>
 </body>
 </html>
