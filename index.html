@@ -33,19 +33,18 @@
       min-height: 100vh;
     }
 
-    /* هيدر ولوغو مصغر ومضغوط */
     .logo-header {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 16px 14px 14px;
+      padding: 14px 14px 12px;
       border-bottom: 1px solid var(--line);
       background: linear-gradient(180deg, rgba(35, 15, 43, 0.9), rgba(15, 9, 18, 0.96));
     }
 
     .royal-logo {
-      width: 72px;
-      height: 72px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       padding: 3px;
       background: linear-gradient(135deg, #fff1c2, var(--gold), #7e5912);
@@ -69,47 +68,14 @@
       padding: 4px;
     }
 
-    .logo-crown {
-      font-size: 0.56rem;
-      color: var(--gold-soft);
-      line-height: 1;
-    }
+    .logo-crown { font-size: 0.54rem; color: var(--gold-soft); line-height: 1; }
+    .logo-name { font-family: 'Amiri', serif; font-size: 0.9rem; font-weight: 700; line-height: 1.05; color: var(--gold-soft); }
+    .logo-nc { font-size: 0.44rem; letter-spacing: 1px; color: var(--gold); margin-top: 1px; }
+    .brand-sub { margin-top: 6px; font-weight: 700; color: var(--ivory); font-size: 0.86rem; line-height: 1.2; }
+    .brand-handle { color: var(--muted); font-size: 0.76rem; }
 
-    .logo-name {
-      font-family: 'Amiri', serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      line-height: 1.05;
-      color: var(--gold-soft);
-    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 14px 14px 54px; }
 
-    .logo-nc {
-      font-size: 0.45rem;
-      letter-spacing: 1px;
-      color: var(--gold);
-      margin-top: 1px;
-    }
-
-    .brand-sub {
-      margin-top: 6px;
-      font-weight: 700;
-      color: var(--ivory);
-      font-size: 0.86rem;
-      line-height: 1.2;
-    }
-
-    .brand-handle {
-      color: var(--muted);
-      font-size: 0.76rem;
-    }
-
-    .wrap {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 14px 14px 48px;
-    }
-
-    /* الكبار والصغار طوال حتى اللخر والنشطة ذهبية */
     .audience-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -139,7 +105,6 @@
       box-shadow: 0 8px 24px rgba(214, 173, 70, 0.35);
     }
 
-    /* شريط أنواع القفطان قابل للسحب في سطر واحد (بدون بحث) */
     .style-scroller-wrap {
       padding: 8px 10px;
       border-radius: 16px;
@@ -178,7 +143,6 @@
       border-color: var(--gold-soft);
     }
 
-    /* مربعات القفطان */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
@@ -196,29 +160,21 @@
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold-soft);
-    }
+    .card:hover { transform: translateY(-4px); border-color: var(--gold-soft); }
 
     .thumb {
       position: relative;
       aspect-ratio: 3 / 4;
-      background: #28142e;
+      background: linear-gradient(145deg, #2b1433, #140918);
       overflow: hidden;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card.reserved .thumb img {
-      filter: brightness(0.66) saturate(0.75);
-    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card.reserved .thumb img { filter: brightness(0.66) saturate(0.75); }
 
     .reserved-tag {
       position: absolute;
@@ -234,29 +190,9 @@
       pointer-events: none;
     }
 
-    .card-body {
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .card-name {
-      margin: 0;
-      font-family: 'Amiri', serif;
-      font-size: 1.25rem;
-      color: var(--ivory);
-      cursor: pointer;
-    }
-
-    .meta-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.92rem;
-    }
-
+    .card-body { padding: 13px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-name { margin: 0; font-family: 'Amiri', serif; font-size: 1.25rem; color: var(--ivory); cursor: pointer; }
+    .meta-line { display: flex; justify-content: space-between; align-items: center; font-size: 0.92rem; }
     .price { color: var(--gold-soft); font-weight: 800; }
 
     .size {
@@ -290,7 +226,6 @@
       display: none;
     }
 
-    /* الفوتر لتحت */
     .site-footer {
       margin-top: 38px;
       padding: 24px 16px 32px;
@@ -302,11 +237,10 @@
       line-height: 1.9;
     }
 
-    /* نافذة العرض الشفافة */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(8, 4, 11, 0.72);
+      background: rgba(8, 4, 11, 0.78);
       backdrop-filter: blur(10px);
       display: none;
       align-items: center;
@@ -320,7 +254,7 @@
       position: relative;
       width: 100%;
       max-width: 560px;
-      background: rgba(25, 13, 30, 0.88);
+      background: rgba(25, 13, 30, 0.94);
       border: 1px solid rgba(214, 173, 70, 0.5);
       border-radius: 24px;
       padding: 18px;
@@ -352,35 +286,12 @@
     .nav-arrow.prev { right: 10px; }
     .nav-arrow.next { left: 10px; }
 
-    .thumbs-row {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-    .thumbs-row img {
-      width: 52px;
-      height: 64px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      opacity: 0.7;
-    }
+    .thumbs-row { display: flex; justify-content: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .thumbs-row img { width: 52px; height: 64px; object-fit: cover; border-radius: 8px; border: 2px solid transparent; cursor: pointer; opacity: 0.7; }
     .thumbs-row img.active { border-color: var(--gold-soft); opacity: 1; }
 
     .mode-row { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
-    .mode-chip {
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--ivory);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .mode-chip { border: 1px solid var(--line); background: transparent; color: var(--ivory); padding: 6px 14px; border-radius: 999px; font-family: inherit; font-weight: 700; cursor: pointer; }
     .mode-chip.active { background: var(--gold); color: #160c14; }
 
     .wa-cta {
@@ -394,7 +305,6 @@
       background: linear-gradient(135deg, #139249, var(--wa));
     }
 
-    /* زر واتساب نابض في القنت لتحت */
     .wa-float {
       position: fixed;
       right: 18px;
@@ -415,21 +325,11 @@
     }
 
     @keyframes waPulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.8), 0 10px 24px rgba(0, 0, 0, 0.45);
-        filter: brightness(1);
-      }
-      50% {
-        box-shadow: 0 0 0 14px rgba(37, 211, 102, 0), 0 12px 28px rgba(37, 211, 102, 0.55);
-        filter: brightness(1.18);
-      }
-      100% {
-        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 10px 24px rgba(0, 0, 0, 0.45);
-        filter: brightness(1);
-      }
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.8), 0 10px 24px rgba(0, 0, 0, 0.45); filter: brightness(1); }
+      50% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0), 0 12px 28px rgba(37, 211, 102, 0.55); filter: brightness(1.18); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 10px 24px rgba(0, 0, 0, 0.45); filter: brightness(1); }
     }
 
-    /* نقطة إدارة مخبية */
     .secret-dot {
       position: fixed;
       left: 14px;
@@ -438,7 +338,7 @@
       height: 14px;
       border-radius: 50%;
       background: var(--gold);
-      opacity: 0.24;
+      opacity: 0.28;
       border: none;
       cursor: pointer;
       z-index: 90;
@@ -447,7 +347,7 @@
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(6, 3, 9, 0.8);
+      background: rgba(6, 3, 9, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -480,14 +380,7 @@
       font-family: inherit;
     }
 
-    .btn {
-      border: none;
-      border-radius: 11px;
-      padding: 10px 14px;
-      font-family: inherit;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .btn { border: none; border-radius: 11px; padding: 10px 14px; font-family: inherit; font-weight: 800; cursor: pointer; }
     .btn-gold { background: var(--gold); color: #160c14; }
     .btn-dark { background: rgba(255,255,255,0.08); color: var(--ivory); }
     .btn-red { background: rgba(217,30,54,0.22); color: #ff92a1; }
@@ -504,9 +397,7 @@
       background: rgba(255,255,255,0.03);
     }
 
-    @media (max-width: 600px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -523,13 +414,11 @@
   </header>
 
   <main class="wrap">
-    <!-- الكبار والصغار طوال حتى اللخر -->
     <div class="audience-row">
       <button class="aud-chip active" data-audience="adults">الكبار</button>
       <button class="aud-chip" data-audience="kids">الصغار</button>
     </div>
 
-    <!-- شريط أنواع القفطان قابل للسحب (بدون بحث) -->
     <section class="style-scroller-wrap">
       <div class="style-scroller" id="styleScroller">
         <button class="style-item active" data-style="أمازيغي">أمازيغي</button>
@@ -540,7 +429,6 @@
       </div>
     </section>
 
-    <!-- المربعات -->
     <section class="grid" id="grid"></section>
     <div class="empty-state" id="emptyState">لا توجد موديلات في هاد القسم حالياً.</div>
   </main>
@@ -550,13 +438,11 @@
     <div>واتساب: <strong>0658160986</strong></div>
   </footer>
 
-  <!-- زر واتساب نابض في القنت لتحت -->
   <a class="wa-float" id="floatingWa" target="_blank" rel="noopener"
      href="https://wa.me/212658160986?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%82%D9%81%D8%B7%D8%A7%D9%86%20%D9%86%D8%AC%D9%85%D8%A9">
     <span>واتساب</span>
   </a>
 
-  <!-- نافذة شفافة لتقليب الصور والطلب -->
   <div class="lightbox" id="lightbox">
     <div class="lightbox-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -582,10 +468,8 @@
     </div>
   </div>
 
-  <!-- نقطة إدارة مخبية -->
   <button class="secret-dot" id="openAdmin" title="إدارة"></button>
 
-  <!-- نافذة الإدارة -->
   <div class="modal-bg" id="adminModal">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -594,15 +478,14 @@
       </div>
 
       <div id="loginBox">
-        <input type="email" id="emailInput" placeholder="البريد الإلكتروني" style="margin-bottom:10px;" />
-        <input type="password" id="passInput" placeholder="كلمة المرور" style="margin-bottom:10px;" />
+        <input type="password" id="passInput" placeholder="رمز الإدارة (الافتراضي: najma_hassena)" style="margin-bottom:10px;" />
         <button class="btn btn-gold" style="width:100%;" id="loginBtn">دخول</button>
         <p id="loginMsg" style="color:#ff92a1;font-size:0.88rem;"></p>
       </div>
 
       <div id="panelBox" style="display:none;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <span id="whoSpan" style="font-size:0.85rem;color:var(--muted);"></span>
+          <span style="font-size:0.85rem;color:var(--muted);">إدارة محلية (تتحفظ في المتصفح)</span>
           <button class="btn btn-red" id="logoutBtn">خروج</button>
         </div>
 
@@ -620,7 +503,7 @@
               <option value="جوهرة">جوهرة</option>
               <option value="تكشيطة">تكشيطة</option>
             </select>
-            <input type="text" id="fSize" required placeholder="المقاس (مثال: M / L / XL / XXL)" />
+            <input type="text" id="fSize" required placeholder="المقاس (مثال: M / L / XL)" />
             <input type="number" id="fPrice" required min="0" placeholder="الثمن (درهم)" />
             <input type="text" id="fColor" placeholder="اللون (مثال: ذهبي)" />
             <select id="fReserved">
@@ -638,272 +521,290 @@
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getFirestore, collection, addDoc, deleteDoc, updateDoc,
-      doc, onSnapshot, query, orderBy, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import {
-      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  <script>
+    (function () {
+      const WA_NUMBER = "212658160986";
+      const STORAGE_KEY = "najma_caftan_items_v1";
+      const ADMIN_KEY = "najma_caftan_auth_v1";
+      const ADMIN_PASS = "najma_hassena";
 
-    const WA_NUMBER = "212658160986";
+      function svgPlaceholder(title, accent) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2c1235"/><stop offset="100%" stop-color="#110715"/>
+          </linearGradient></defs>
+          <rect width="600" height="800" fill="url(#g)"/>
+          <rect x="34" y="34" width="532" height="732" rx="28" fill="none" stroke="${accent}" stroke-opacity="0.55" stroke-width="3"/>
+          <text x="300" y="365" text-anchor="middle" fill="#f7e7b7" font-size="44" font-family="serif">♛ قفطان نجمة ♛</text>
+          <text x="300" y="435" text-anchor="middle" fill="#e6cfa0" font-size="30" font-family="sans-serif">${title}</text>
+        </svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
 
-    const firebaseConfig = {
-      apiKey: "PUT_YOUR_API_KEY",
-      authDomain: "PUT_YOUR_AUTH_DOMAIN",
-      projectId: "PUT_YOUR_PROJECT_ID",
-      storageBucket: "PUT_YOUR_STORAGE_BUCKET",
-      messagingSenderId: "PUT_YOUR_SENDER_ID",
-      appId: "PUT_YOUR_APP_ID"
-    };
+      const DEFAULT_ITEMS = [
+        { id: "d1", title: "قفطان سوسي ملكي", audience: "adults", style: "أمازيغي", size: "L", price: 1400, reserved: false, images: [svgPlaceholder("أمازيغي سوسي", "#d6ad46")] },
+        { id: "d2", title: "قفطان مخمل مطروز", audience: "adults", style: "مغربي تقليدي", size: "M", price: 1850, reserved: true, images: [svgPlaceholder("مغربي تقليدي", "#d6ad46")] },
+        { id: "d3", title: "قفطان جوهرة لؤلؤي", audience: "adults", style: "جوهرة", size: "XL", price: 1600, reserved: false, images: [svgPlaceholder("جوهرة ملكية", "#d6ad46")] },
+        { id: "d4", title: "قفطان بناتي أمازيغي", audience: "kids", style: "أمازيغي", size: "6-8 سنوات", price: 450, reserved: false, images: [svgPlaceholder("صغار أمازيغي", "#d6ad46")] }
+      ];
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const auth = getAuth(app);
-    const dressesCol = collection(db, "dresses");
+      function loadItems() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return DEFAULT_ITEMS.slice();
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_ITEMS.slice();
+        } catch (_) {
+          return DEFAULT_ITEMS.slice();
+        }
+      }
 
-    let items = [];
-    let audience = "adults";
-    let style = "أمازيغي";
-    let activeItem = null;
-    let galleryIdx = 0;
-    let requestMode = "شراء";
+      function saveItems() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (_) {}
+      }
 
-    onSnapshot(query(dressesCol, orderBy("createdAt", "desc")), (snap) => {
-      items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      let items = loadItems();
+      let audience = "adults";
+      let style = "أمازيغي";
+      let activeItem = null;
+      let galleryIdx = 0;
+      let requestMode = "شراء";
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, c => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[c]));
+      }
+
+      function getPhotos(it) {
+        if (Array.isArray(it.images) && it.images.length) return it.images;
+        return it.imageUrl ? [it.imageUrl] : [svgPlaceholder(it.title || "قفطان", "#d6ad46")];
+      }
+
+      function renderGrid() {
+        const grid = document.getElementById("grid");
+        const empty = document.getElementById("emptyState");
+        grid.innerHTML = "";
+
+        const filtered = items.filter(it =>
+          (it.audience || "adults") === audience && (it.style || "أمازيغي") === style
+        );
+
+        empty.style.display = filtered.length ? "none" : "block";
+
+        filtered.forEach(it => {
+          const photos = getPhotos(it);
+          const card = document.createElement("article");
+          card.className = `card ${it.reserved ? "reserved" : ""}`;
+          card.innerHTML = `
+            <div class="thumb">
+              ${it.reserved ? `<div class="reserved-tag">محجوز</div>` : ""}
+              <img src="${photos[0]}" alt="${esc(it.title || "")}" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">${esc(it.title || "قفطان")}</h3>
+              <div class="meta-line">
+                <span class="price">${Number(it.price || 0)} د.م</span>
+                <span class="size">${esc(it.size || "-")}</span>
+              </div>
+              <button class="open-btn">عرض الصور والطلب</button>
+            </div>
+          `;
+          card.querySelector(".thumb").addEventListener("click", () => openLightbox(it));
+          card.querySelector(".card-name").addEventListener("click", () => openLightbox(it));
+          card.querySelector(".open-btn").addEventListener("click", () => openLightbox(it));
+          grid.appendChild(card);
+        });
+      }
+
+      function openLightbox(it) {
+        activeItem = it;
+        galleryIdx = 0;
+        document.getElementById("lbTitle").textContent = it.title || "قفطان";
+        document.getElementById("lbMeta").textContent =
+          `${it.audience === "kids" ? "الصغار" : "الكبار"} • ${it.style || ""} • المقاس: ${it.size || "-"} • ${it.price || 0} د.م`;
+        renderGallery();
+        updateWaLink();
+        document.getElementById("lightbox").classList.add("open");
+      }
+
+      function renderGallery() {
+        if (!activeItem) return;
+        const photos = getPhotos(activeItem);
+        document.getElementById("lbImg").src = photos[galleryIdx] || photos[0];
+        const thumbs = document.getElementById("lbThumbs");
+        thumbs.innerHTML = "";
+        photos.forEach((src, i) => {
+          const im = document.createElement("img");
+          im.src = src;
+          if (i === galleryIdx) im.classList.add("active");
+          im.addEventListener("click", () => { galleryIdx = i; renderGallery(); });
+          thumbs.appendChild(im);
+        });
+      }
+
+      function updateWaLink() {
+        if (!activeItem) return;
+        const actionText = requestMode === "كراء" ? "نكريه" : "ناخدو";
+        const text = encodeURIComponent(
+          `السلام عليكم قفطان نجمة (@najma_caftan_l)، بغيت هاد القفطان ${actionText}: ${activeItem.title} | المقاس: ${activeItem.size} | الثمن: ${activeItem.price} درهم`
+        );
+        document.getElementById("lbWaBtn").href = `https://wa.me/${WA_NUMBER}?text=${text}`;
+        document.getElementById("lbWaBtn").textContent =
+          requestMode === "كراء" ? "إرسال طلب الكراء في واتساب" : "إرسال طلب الشراء في واتساب";
+      }
+
+      document.getElementById("prevImg").addEventListener("click", () => {
+        if (!activeItem) return;
+        const len = getPhotos(activeItem).length || 1;
+        galleryIdx = (galleryIdx - 1 + len) % len;
+        renderGallery();
+      });
+      document.getElementById("nextImg").addEventListener("click", () => {
+        if (!activeItem) return;
+        const len = getPhotos(activeItem).length || 1;
+        galleryIdx = (galleryIdx + 1) % len;
+        renderGallery();
+      });
+
+      document.querySelectorAll(".mode-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".mode-chip").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          requestMode = btn.dataset.mode;
+          updateWaLink();
+        });
+      });
+
+      const lightbox = document.getElementById("lightbox");
+      document.getElementById("closeLightbox").addEventListener("click", () => lightbox.classList.remove("open"));
+      lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+
+      document.querySelectorAll(".aud-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".aud-chip").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          audience = btn.dataset.audience;
+          renderGrid();
+        });
+      });
+
+      document.querySelectorAll(".style-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".style-item").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          style = btn.dataset.style;
+          renderGrid();
+        });
+      });
+
+      const adminModal = document.getElementById("adminModal");
+      function syncAuthUI() {
+        const authed = sessionStorage.getItem(ADMIN_KEY) === "1";
+        document.getElementById("loginBox").style.display = authed ? "none" : "block";
+        document.getElementById("panelBox").style.display = authed ? "block" : "none";
+      }
+
+      document.getElementById("openAdmin").addEventListener("click", () => { syncAuthUI(); adminModal.classList.add("open"); });
+      document.getElementById("closeAdmin").addEventListener("click", () => adminModal.classList.remove("open"));
+
+      document.getElementById("loginBtn").addEventListener("click", () => {
+        const pass = document.getElementById("passInput").value;
+        const msg = document.getElementById("loginMsg");
+        if (pass === ADMIN_PASS) {
+          sessionStorage.setItem(ADMIN_KEY, "1");
+          msg.textContent = "";
+          syncAuthUI();
+          renderAdminList();
+        } else {
+          msg.textContent = "الرمز غير صحيح.";
+        }
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        sessionStorage.removeItem(ADMIN_KEY);
+        syncAuthUI();
+      });
+
+      async function compressFiles(fileList) {
+        const out = [];
+        for (const file of Array.from(fileList || []).slice(0, 4)) {
+          const dataUrl = await new Promise(res => {
+            const r = new FileReader();
+            r.onload = () => res(r.result);
+            r.readAsDataURL(file);
+          });
+          const img = await new Promise(res => {
+            const im = new Image();
+            im.onload = () => res(im);
+            im.src = dataUrl;
+          });
+          const canvas = document.createElement("canvas");
+          const scale = Math.min(1, 820 / (img.width || 820));
+          canvas.width = (img.width || 820) * scale;
+          canvas.height = (img.height || 1000) * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          out.push(canvas.toDataURL("image/jpeg", 0.74));
+        }
+        return out;
+      }
+
+      document.getElementById("addForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const title = document.getElementById("fTitle").value.trim();
+        const aud = document.getElementById("fAudience").value;
+        const st = document.getElementById("fStyle").value;
+        const files = document.getElementById("fFiles").files;
+        const urlVal = document.getElementById("fUrl").value.trim();
+        const images = files.length ? await compressFiles(files) : (urlVal ? [urlVal] : [svgPlaceholder(title, "#d6ad46")]);
+
+        items.unshift({
+          id: "d_" + Date.now(),
+          title,
+          audience: aud,
+          style: st,
+          size: document.getElementById("fSize").value.trim(),
+          price: Number(document.getElementById("fPrice").value || 0),
+          reserved: document.getElementById("fReserved").value === "true",
+          images
+        });
+        saveItems();
+        renderGrid();
+        renderAdminList();
+        e.target.reset();
+      });
+
+      function renderAdminList() {
+        const box = document.getElementById("adminList");
+        box.innerHTML = "";
+        items.forEach(it => {
+          const row = document.createElement("div");
+          row.className = "row-item";
+          row.innerHTML = `
+            <div>
+              <strong>${esc(it.title || "")}</strong>
+              <div style="font-size:0.8rem;color:var(--muted);">${it.audience === "kids" ? "الصغار" : "الكبار"} • ${esc(it.size || "-")} • ${it.reserved ? "محجوز" : "متاح"}</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-dark" data-t="${it.id}">${it.reserved ? "تحرير" : "محجوز"}</button>
+              <button class="btn btn-red" data-d="${it.id}">حذف</button>
+            </div>
+          `;
+          row.querySelector("[data-t]").addEventListener("click", () => {
+            it.reserved = !it.reserved;
+            saveItems(); renderGrid(); renderAdminList();
+          });
+          row.querySelector("[data-d]").addEventListener("click", () => {
+            items = items.filter(x => x.id !== it.id);
+            saveItems(); renderGrid(); renderAdminList();
+          });
+          box.appendChild(row);
+        });
+      }
+
       renderGrid();
       renderAdminList();
-    });
-
-    function getPhotos(it) {
-      if (Array.isArray(it.images) && it.images.length) return it.images;
-      return it.imageUrl ? [it.imageUrl] : [];
-    }
-
-    function renderGrid() {
-      const grid = document.getElementById("grid");
-      const empty = document.getElementById("emptyState");
-      grid.innerHTML = "";
-
-      const filtered = items.filter(it => {
-        if (it.audience && it.audience !== audience) return false;
-        if (it.style && it.style !== style) return false;
-        return true;
-      });
-
-      empty.style.display = filtered.length ? "none" : "block";
-
-      filtered.forEach(it => {
-        const photos = getPhotos(it);
-        const card = document.createElement("article");
-        card.className = `card ${it.reserved ? "reserved" : ""}`;
-        card.innerHTML = `
-          <div class="thumb">
-            ${it.reserved ? `<div class="reserved-tag">محجوز</div>` : ""}
-            <img src="${photos[0] || ""}" alt="${esc(it.title || "")}" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <h3 class="card-name">${esc(it.title || "قفطان")}</h3>
-            <div class="meta-line">
-              <span class="price">${it.price || 0} د.م</span>
-              <span class="size">${esc(it.size || "-")}</span>
-            </div>
-            <button class="open-btn">عرض الصور والطلب</button>
-          </div>
-        `;
-        card.querySelector(".thumb").addEventListener("click", () => openLightbox(it));
-        card.querySelector(".card-name").addEventListener("click", () => openLightbox(it));
-        card.querySelector(".open-btn").addEventListener("click", () => openLightbox(it));
-        grid.appendChild(card);
-      });
-    }
-
-    function openLightbox(it) {
-      activeItem = it;
-      galleryIdx = 0;
-      document.getElementById("lbTitle").textContent = it.title || "قفطان";
-      document.getElementById("lbMeta").textContent =
-        `${it.audience === "kids" ? "الصغار" : "الكبار"} • ${it.style || ""} • المقاس: ${it.size || "-"} • ${it.price || 0} د.م`;
-      renderGallery();
-      updateWaLink();
-      document.getElementById("lightbox").classList.add("open");
-    }
-
-    function renderGallery() {
-      if (!activeItem) return;
-      const photos = getPhotos(activeItem);
-      const lbImg = document.getElementById("lbImg");
-      const thumbs = document.getElementById("lbThumbs");
-      lbImg.src = photos[galleryIdx] || "";
-      thumbs.innerHTML = "";
-      photos.forEach((src, i) => {
-        const im = document.createElement("img");
-        im.src = src;
-        if (i === galleryIdx) im.classList.add("active");
-        im.addEventListener("click", () => { galleryIdx = i; renderGallery(); });
-        thumbs.appendChild(im);
-      });
-    }
-
-    function updateWaLink() {
-      if (!activeItem) return;
-      const actionText = requestMode === "كراء" ? "نكريه" : "ناخدو";
-      const text = encodeURIComponent(
-        `السلام عليكم قفطان نجمة (@najma_caftan_l)، بغيت هاد القفطان ${actionText}: ${activeItem.title} | المقاس: ${activeItem.size} | الثمن: ${activeItem.price} درهم`
-      );
-      document.getElementById("lbWaBtn").href = `https://wa.me/${WA_NUMBER}?text=${text}`;
-      document.getElementById("lbWaBtn").textContent =
-        requestMode === "كراء" ? "إرسال طلب الكراء في واتساب" : "إرسال طلب الشراء في واتساب";
-    }
-
-    document.getElementById("prevImg").addEventListener("click", () => {
-      if (!activeItem) return;
-      const len = getPhotos(activeItem).length || 1;
-      galleryIdx = (galleryIdx - 1 + len) % len;
-      renderGallery();
-    });
-    document.getElementById("nextImg").addEventListener("click", () => {
-      if (!activeItem) return;
-      const len = getPhotos(activeItem).length || 1;
-      galleryIdx = (galleryIdx + 1) % len;
-      renderGallery();
-    });
-
-    document.querySelectorAll(".mode-chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".mode-chip").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        requestMode = btn.dataset.mode;
-        updateWaLink();
-      });
-    });
-
-    const lightbox = document.getElementById("lightbox");
-    document.getElementById("closeLightbox").addEventListener("click", () => lightbox.classList.remove("open"));
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) lightbox.classList.remove("open");
-    });
-
-    document.querySelectorAll(".aud-chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".aud-chip").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        audience = btn.dataset.audience;
-        renderGrid();
-      });
-    });
-
-    document.querySelectorAll(".style-item").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".style-item").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        style = btn.dataset.style;
-        renderGrid();
-      });
-    });
-
-    const adminModal = document.getElementById("adminModal");
-    document.getElementById("openAdmin").addEventListener("click", () => adminModal.classList.add("open"));
-    document.getElementById("closeAdmin").addEventListener("click", () => adminModal.classList.remove("open"));
-
-    document.getElementById("loginBtn").addEventListener("click", async () => {
-      const email = document.getElementById("emailInput").value.trim();
-      const pass = document.getElementById("passInput").value;
-      const msg = document.getElementById("loginMsg");
-      msg.textContent = "";
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-      } catch (e) {
-        msg.textContent = e?.code || "معلومات الدخول غير صحيحة.";
-      }
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
-
-    onAuthStateChanged(auth, (user) => {
-      document.getElementById("loginBox").style.display = user ? "none" : "block";
-      document.getElementById("panelBox").style.display = user ? "block" : "none";
-      if (user) document.getElementById("whoSpan").textContent = user.email;
-    });
-
-    async function compressFiles(fileList) {
-      const out = [];
-      for (const file of Array.from(fileList || []).slice(0, 4)) {
-        const dataUrl = await new Promise((res) => {
-          const r = new FileReader();
-          r.onload = () => res(r.result);
-          r.readAsDataURL(file);
-        });
-        const img = await new Promise((res) => {
-          const im = new Image();
-          im.onload = () => res(im);
-          im.src = dataUrl;
-        });
-        const canvas = document.createElement("canvas");
-        const scale = Math.min(1, 820 / img.width);
-        canvas.width = img.width * scale;
-        canvas.height = img.height * scale;
-        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-        out.push(canvas.toDataURL("image/jpeg", 0.74));
-      }
-      return out;
-    }
-
-    document.getElementById("addForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const files = document.getElementById("fFiles").files;
-      const urlVal = document.getElementById("fUrl").value.trim();
-      const images = files.length ? await compressFiles(files) : (urlVal ? [urlVal] : []);
-      if (!images.length) return;
-
-      await addDoc(dressesCol, {
-        title: document.getElementById("fTitle").value.trim(),
-        audience: document.getElementById("fAudience").value,
-        style: document.getElementById("fStyle").value,
-        size: document.getElementById("fSize").value.trim(),
-        price: Number(document.getElementById("fPrice").value || 0),
-        color: document.getElementById("fColor").value.trim(),
-        reserved: document.getElementById("fReserved").value === "true",
-        images,
-        imageUrl: images[0],
-        createdAt: serverTimestamp()
-      });
-      e.target.reset();
-    });
-
-    function renderAdminList() {
-      const box = document.getElementById("adminList");
-      box.innerHTML = "";
-      items.forEach(it => {
-        const row = document.createElement("div");
-        row.className = "row-item";
-        row.innerHTML = `
-          <div>
-            <strong>${esc(it.title || "")}</strong>
-            <div style="font-size:0.8rem;color:var(--muted);">${it.audience === "kids" ? "الصغار" : "الكبار"} • ${esc(it.size || "-")} • ${it.reserved ? "محجوز" : "متاح"}</div>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button class="btn btn-dark" data-t="${it.id}">${it.reserved ? "تحرير" : "محجوز"}</button>
-            <button class="btn btn-red" data-d="${it.id}">حذف</button>
-          </div>
-        `;
-        row.querySelector("[data-t]").addEventListener("click", () =>
-          updateDoc(doc(db, "dresses", it.id), { reserved: !it.reserved })
-        );
-        row.querySelector("[data-d]").addEventListener("click", () =>
-          deleteDoc(doc(db, "dresses", it.id))
-        );
-        box.appendChild(row);
-      });
-    }
-
-    function esc(s) {
-      return String(s).replace(/[&<>"']/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
-    }
+    })();
   </script>
 </body>
 </html>
