@@ -9,46 +9,43 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f0912;
-      --bg-2: #1a0e20;
-      --gold: #d6ad46;
-      --gold-soft: #f7e7b7;
-      --ivory: #fcf7ee;
-      --muted: #c9b9a6;
-      --card: #190d1d;
-      --line: rgba(214, 173, 70, 0.28);
+      --page-bg: #ffffff;
+      --ink: #1e1224;
+      --muted: #67586e;
+      --gold: #c99b2e;
+      --gold-soft: #f5df9d;
+      --card-bg: #ffffff;
+      --line: rgba(201, 155, 46, 0.42);
       --crimson: #d91e36;
       --wa: #18a957;
     }
 
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      background: var(--page-bg);
+      color: var(--ink);
       font-family: 'Tajawal', sans-serif;
-      color: var(--ivory);
-      background:
-        radial-gradient(circle at 50% 0%, rgba(214, 173, 70, 0.16), transparent 46%),
-        radial-gradient(circle at 88% 20%, rgba(145, 38, 86, 0.16), transparent 45%),
-        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 60%, #0b060d 100%);
       min-height: 100vh;
     }
 
+    /* هيدر ولوغو مضغوط */
     .logo-header {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 14px 14px 12px;
-      border-bottom: 1px solid var(--line);
-      background: linear-gradient(180deg, rgba(35, 15, 43, 0.9), rgba(15, 9, 18, 0.96));
+      padding: 12px 12px 10px;
+      background: #ffffff;
+      border-bottom: 1px solid rgba(201, 155, 46, 0.25);
     }
 
     .royal-logo {
-      width: 68px;
-      height: 68px;
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
       padding: 3px;
       background: linear-gradient(135deg, #fff1c2, var(--gold), #7e5912);
-      box-shadow: 0 8px 22px rgba(214, 173, 70, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -59,63 +56,66 @@
       height: 100%;
       border-radius: 50%;
       background: radial-gradient(circle at top, #2d1435, #120815);
-      border: 1px solid rgba(247, 231, 183, 0.5);
+      border: 1px solid rgba(247, 231, 183, 0.55);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 4px;
     }
 
-    .logo-crown { font-size: 0.54rem; color: var(--gold-soft); line-height: 1; }
-    .logo-name { font-family: 'Amiri', serif; font-size: 0.9rem; font-weight: 700; line-height: 1.05; color: var(--gold-soft); }
-    .logo-nc { font-size: 0.44rem; letter-spacing: 1px; color: var(--gold); margin-top: 1px; }
-    .brand-sub { margin-top: 6px; font-weight: 700; color: var(--ivory); font-size: 0.86rem; line-height: 1.2; }
-    .brand-handle { color: var(--muted); font-size: 0.76rem; }
+    .logo-crown { font-size: 0.5rem; color: var(--gold-soft); line-height: 1; }
+    .logo-name { font-family: 'Amiri', serif; font-size: 0.84rem; font-weight: 700; line-height: 1.05; color: var(--gold-soft); }
+    .logo-nc { font-size: 0.42rem; letter-spacing: 1px; color: var(--gold); }
+    .brand-sub { margin-top: 4px; font-weight: 700; font-size: 0.82rem; color: var(--ink); }
+    .brand-handle { color: var(--muted); font-size: 0.74rem; }
 
-    .wrap { max-width: 1220px; margin: 0 auto; padding: 14px 14px 54px; }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 8px 72px;
+      background: var(--page-bg);
+    }
 
+    /* الكبار والصغار بعرض كامل */
     .audience-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      width: 100%;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
     .aud-chip {
       width: 100%;
-      border: 1px solid var(--line);
-      background: rgba(25, 13, 29, 0.92);
-      color: var(--ivory);
-      padding: 13px 16px;
-      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: #faf6ee;
+      color: var(--ink);
+      padding: 11px 12px;
+      border-radius: 12px;
       font-family: 'Amiri', serif;
       font-weight: 700;
-      font-size: 1.22rem;
+      font-size: 1.15rem;
       cursor: pointer;
-      transition: 0.2s ease;
     }
 
     .aud-chip.active {
-      background: linear-gradient(135deg, #fff1c2, var(--gold), #a57a1c);
-      color: #160c14;
-      border-color: var(--gold-soft);
-      box-shadow: 0 8px 24px rgba(214, 173, 70, 0.35);
+      background: linear-gradient(135deg, #f8e5a6, var(--gold), #9d7114);
+      color: #190e1c;
+      border-color: #8f6510;
     }
 
+    /* شريط الأنواع قابل للسحب */
     .style-scroller-wrap {
-      padding: 8px 10px;
-      border-radius: 16px;
-      background: rgba(25, 13, 29, 0.86);
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: #faf7f2;
       border: 1px solid var(--line);
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
 
     .style-scroller {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
@@ -124,148 +124,157 @@
 
     .style-item {
       flex: 0 0 auto;
-      border: 1px solid rgba(214, 173, 70, 0.34);
-      background: rgba(16, 8, 20, 0.85);
-      color: var(--ivory);
-      padding: 8px 16px;
-      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      padding: 7px 13px;
+      border-radius: 10px;
       font-family: 'Amiri', serif;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: 0.2s ease;
     }
 
     .style-item.active {
-      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
-      color: #180d18;
-      border-color: var(--gold-soft);
+      background: linear-gradient(135deg, #f5df9d, var(--gold));
+      color: #190e1c;
+      border-color: #8f6510;
     }
 
+    /* جوج خانات متلاصقين شوية في كل صف */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
     }
-
-    .card:hover { transform: translateY(-4px); border-color: var(--gold-soft); }
 
     .thumb {
       position: relative;
       aspect-ratio: 3 / 4;
-      background: linear-gradient(145deg, #2b1433, #140918);
+      background: #f4eef8;
       overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card.reserved .thumb img { filter: brightness(0.66) saturate(0.75); }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card.reserved .thumb img { filter: brightness(0.68) saturate(0.75); }
 
     .reserved-tag {
       position: absolute;
-      top: 16px;
-      right: -40px;
+      top: 12px;
+      right: -36px;
       background: var(--crimson);
       color: #fff;
       font-weight: 800;
-      font-size: 0.82rem;
-      padding: 6px 52px;
+      font-size: 0.72rem;
+      padding: 4px 44px;
       transform: rotate(35deg);
-      z-index: 3;
+      z-index: 2;
       pointer-events: none;
     }
 
-    .card-body { padding: 13px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .card-name { margin: 0; font-family: 'Amiri', serif; font-size: 1.25rem; color: var(--ivory); cursor: pointer; }
-    .meta-line { display: flex; justify-content: space-between; align-items: center; font-size: 0.92rem; }
-    .price { color: var(--gold-soft); font-weight: 800; }
-
-    .size {
-      background: rgba(214, 173, 70, 0.16);
-      border: 1px solid rgba(214, 173, 70, 0.4);
-      color: var(--gold-soft);
-      padding: 2px 10px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.84rem;
+    .card-body {
+      padding: 8px 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: #ffffff;
     }
 
-    .open-btn {
-      margin-top: auto;
+    .card-name {
+      margin: 0;
+      font-family: 'Amiri', serif;
+      font-size: 1.02rem;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .card-size {
+      display: inline-block;
+      width: fit-content;
+      background: #fdf5df;
       border: 1px solid var(--line);
-      background: rgba(214, 173, 70, 0.12);
-      color: var(--gold-soft);
-      border-radius: 12px;
-      padding: 10px;
-      font-family: inherit;
+      color: #7e5912;
+      padding: 1px 8px;
+      border-radius: 7px;
       font-weight: 800;
-      cursor: pointer;
+      font-size: 0.76rem;
+    }
+
+    .card-price {
+      color: #8f6510;
+      font-weight: 800;
+      font-size: 0.92rem;
     }
 
     .empty-state {
       text-align: center;
       color: var(--muted);
-      padding: 36px 14px;
+      padding: 28px 12px;
       border: 1px dashed var(--line);
-      border-radius: 16px;
+      border-radius: 14px;
       display: none;
+      margin-top: 8px;
     }
 
     .site-footer {
-      margin-top: 38px;
-      padding: 24px 16px 32px;
+      margin-top: 26px;
+      padding: 18px 12px 26px;
       text-align: center;
-      border-top: 1px solid var(--line);
-      background: rgba(12, 6, 15, 0.92);
+      border-top: 1px solid rgba(201, 155, 46, 0.25);
       color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.9;
+      font-size: 0.88rem;
+      line-height: 1.8;
+      background: #ffffff;
     }
 
+    /* نافذة العرض المنبتقة الشفافة */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(8, 4, 11, 0.78);
-      backdrop-filter: blur(10px);
+      background: rgba(18, 10, 24, 0.35);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 150;
+      padding: 12px;
+      z-index: 200;
     }
     .lightbox.open { display: flex; }
 
     .lightbox-box {
-      position: relative;
       width: 100%;
-      max-width: 560px;
-      background: rgba(25, 13, 30, 0.94);
-      border: 1px solid rgba(214, 173, 70, 0.5);
-      border-radius: 24px;
-      padding: 18px;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 14px;
       text-align: center;
+      color: var(--ink);
     }
 
     .gallery-stage {
       position: relative;
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(255, 255, 255, 0.55);
       aspect-ratio: 4 / 5;
     }
     .gallery-stage img { width: 100%; height: 100%; object-fit: contain; }
@@ -274,130 +283,141 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 42px;
-      height: 42px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--line);
-      background: rgba(15, 9, 18, 0.72);
-      color: var(--gold-soft);
-      font-size: 1.3rem;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink);
+      font-size: 1.25rem;
       cursor: pointer;
     }
-    .nav-arrow.prev { right: 10px; }
-    .nav-arrow.next { left: 10px; }
+    .nav-arrow.prev { right: 8px; }
+    .nav-arrow.next { left: 8px; }
 
-    .thumbs-row { display: flex; justify-content: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-    .thumbs-row img { width: 52px; height: 64px; object-fit: cover; border-radius: 8px; border: 2px solid transparent; cursor: pointer; opacity: 0.7; }
-    .thumbs-row img.active { border-color: var(--gold-soft); opacity: 1; }
+    .thumbs-row { display: flex; justify-content: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .thumbs-row img { width: 46px; height: 58px; object-fit: cover; border-radius: 7px; border: 2px solid transparent; cursor: pointer; }
+    .thumbs-row img.active { border-color: var(--gold); }
 
-    .mode-row { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
-    .mode-chip { border: 1px solid var(--line); background: transparent; color: var(--ivory); padding: 6px 14px; border-radius: 999px; font-family: inherit; font-weight: 700; cursor: pointer; }
-    .mode-chip.active { background: var(--gold); color: #160c14; }
+    .mode-row { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+    .mode-chip {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-chip.active { background: var(--gold); color: #190e1c; }
 
     .wa-cta {
       display: block;
-      margin-top: 12px;
-      padding: 13px;
-      border-radius: 14px;
+      margin-top: 10px;
+      padding: 11px;
+      border-radius: 12px;
       text-decoration: none;
       font-weight: 800;
       color: #fff;
       background: linear-gradient(135deg, #139249, var(--wa));
     }
 
+    /* زر واتساب مصغر ونابض */
     .wa-float {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 120;
+      right: 14px;
+      bottom: 14px;
+      z-index: 140;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 12px 18px;
+      padding: 9px 14px;
       border-radius: 999px;
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.94rem;
+      font-size: 0.82rem;
       color: #fff;
       background: linear-gradient(135deg, #149a4d, #25d366);
-      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.75);
       animation: waPulse 1.8s infinite;
     }
 
     @keyframes waPulse {
-      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.8), 0 10px 24px rgba(0, 0, 0, 0.45); filter: brightness(1); }
-      50% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0), 0 12px 28px rgba(37, 211, 102, 0.55); filter: brightness(1.18); }
-      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 10px 24px rgba(0, 0, 0, 0.45); filter: brightness(1); }
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.75); }
+      70% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
     }
 
+    /* نقطة الإدارة المخبية */
     .secret-dot {
       position: fixed;
-      left: 14px;
-      bottom: 14px;
-      width: 14px;
-      height: 14px;
+      left: 12px;
+      bottom: 12px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       background: var(--gold);
-      opacity: 0.28;
+      opacity: 0.45;
       border: none;
       cursor: pointer;
-      z-index: 90;
+      z-index: 140;
     }
 
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(6, 3, 9, 0.82);
+      background: rgba(15, 8, 20, 0.65);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 180;
+      padding: 12px;
+      z-index: 250;
     }
     .modal-bg.open { display: flex; }
 
     .modal-card {
       width: 100%;
-      max-width: 560px;
+      max-width: 540px;
       max-height: 88vh;
       overflow-y: auto;
-      background: #1b0e20;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 22px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 18px;
     }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .span-2 { grid-column: 1 / -1; }
 
     .modal-card input, .modal-card select {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 11px;
+      padding: 9px 11px;
+      border-radius: 10px;
       border: 1px solid var(--line);
-      background: #100713;
-      color: var(--ivory);
+      background: #faf7f2;
+      color: var(--ink);
       font-family: inherit;
     }
 
-    .btn { border: none; border-radius: 11px; padding: 10px 14px; font-family: inherit; font-weight: 800; cursor: pointer; }
-    .btn-gold { background: var(--gold); color: #160c14; }
-    .btn-dark { background: rgba(255,255,255,0.08); color: var(--ivory); }
-    .btn-red { background: rgba(217,30,54,0.22); color: #ff92a1; }
+    .btn { border: none; border-radius: 10px; padding: 9px 12px; font-family: inherit; font-weight: 800; cursor: pointer; }
+    .btn-gold { background: var(--gold); color: #190e1c; }
+    .btn-dark { background: #efe9f3; color: var(--ink); }
+    .btn-red { background: #ffe5e9; color: #b51329; }
 
     .row-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 10px;
-      border-radius: 12px;
+      padding: 9px;
+      border-radius: 10px;
       border: 1px solid var(--line);
       margin-top: 8px;
-      background: rgba(255,255,255,0.03);
+      background: #fcfaf6;
     }
 
-    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 540px) { .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -415,17 +435,17 @@
 
   <main class="wrap">
     <div class="audience-row">
-      <button class="aud-chip active" data-audience="adults">الكبار</button>
-      <button class="aud-chip" data-audience="kids">الصغار</button>
+      <button type="button" class="aud-chip active" data-audience="adults">الكبار</button>
+      <button type="button" class="aud-chip" data-audience="kids">الصغار</button>
     </div>
 
     <section class="style-scroller-wrap">
       <div class="style-scroller" id="styleScroller">
-        <button class="style-item active" data-style="أمازيغي">أمازيغي</button>
-        <button class="style-item" data-style="مغربي تقليدي">مغربي تقليدي</button>
-        <button class="style-item" data-style="عصري ملكي">عصري ملكي</button>
-        <button class="style-item" data-style="جوهرة">جوهرة</button>
-        <button class="style-item" data-style="تكشيطة">تكشيطة</button>
+        <button type="button" class="style-item active" data-style="أمازيغي">أمازيغي</button>
+        <button type="button" class="style-item" data-style="مغربي تقليدي">مغربي تقليدي</button>
+        <button type="button" class="style-item" data-style="عصري ملكي">عصري ملكي</button>
+        <button type="button" class="style-item" data-style="جوهرة">جوهرة</button>
+        <button type="button" class="style-item" data-style="تكشيطة">تكشيطة</button>
       </div>
     </section>
 
@@ -438,55 +458,51 @@
     <div>واتساب: <strong>0658160986</strong></div>
   </footer>
 
-  <a class="wa-float" id="floatingWa" target="_blank" rel="noopener"
+  <a class="wa-float" target="_blank" rel="noopener"
      href="https://wa.me/212658160986?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%82%D9%81%D8%B7%D8%A7%D9%86%20%D9%86%D8%AC%D9%85%D8%A9">
-    <span>واتساب</span>
+    واتساب
   </a>
 
   <div class="lightbox" id="lightbox">
     <div class="lightbox-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong id="lbTitle" style="font-family:'Amiri',serif;font-size:1.35rem;color:var(--gold-soft);"></strong>
-        <button class="btn btn-dark" id="closeLightbox">إغلاق</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong id="lbTitle" style="font-family:'Amiri',serif;font-size:1.25rem;color:#7e5912;"></strong>
+        <button type="button" class="btn btn-dark" id="closeLightbox">إغلاق</button>
       </div>
-
       <div class="gallery-stage">
         <img id="lbImg" src="" alt="" />
-        <button class="nav-arrow prev" id="prevImg">‹</button>
-        <button class="nav-arrow next" id="nextImg">›</button>
+        <button type="button" class="nav-arrow prev" id="prevImg">‹</button>
+        <button type="button" class="nav-arrow next" id="nextImg">›</button>
       </div>
       <div class="thumbs-row" id="lbThumbs"></div>
-
-      <p id="lbMeta" style="margin:10px 0 4px;color:var(--muted);"></p>
-
+      <p id="lbMeta" style="margin:8px 0 4px;font-size:0.9rem;"></p>
       <div class="mode-row">
-        <button class="mode-chip active" data-mode="شراء">بغيت ناخدو</button>
-        <button class="mode-chip" data-mode="كراء">بغيت نكريه</button>
+        <button type="button" class="mode-chip active" data-mode="شراء">بغيت ناخدو</button>
+        <button type="button" class="mode-chip" data-mode="كراء">بغيت نكريه</button>
       </div>
-
       <a class="wa-cta" id="lbWaBtn" target="_blank" rel="noopener">طلب عبر واتساب</a>
     </div>
   </div>
 
-  <button class="secret-dot" id="openAdmin" title="إدارة"></button>
+  <button type="button" class="secret-dot" id="openAdmin" title="إدارة"></button>
 
   <div class="modal-bg" id="adminModal">
     <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 style="margin:0;color:var(--gold-soft);">لوحة الإدارة</h3>
-        <button class="btn btn-dark" id="closeAdmin">إغلاق</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;color:#7e5912;">لوحة الإدارة</h3>
+        <button type="button" class="btn btn-dark" id="closeAdmin">إغلاق</button>
       </div>
 
       <div id="loginBox">
-        <input type="password" id="passInput" placeholder="رمز الإدارة (الافتراضي: najma_hassena)" style="margin-bottom:10px;" />
-        <button class="btn btn-gold" style="width:100%;" id="loginBtn">دخول</button>
-        <p id="loginMsg" style="color:#ff92a1;font-size:0.88rem;"></p>
+        <input type="password" id="passInput" placeholder="رمز الإدارة (najma_hassena)" style="margin-bottom:8px;" />
+        <button type="button" class="btn btn-gold" style="width:100%;" id="loginBtn">دخول</button>
+        <p id="loginMsg" style="color:#b51329;font-size:0.86rem;margin:6px 0 0;"></p>
       </div>
 
       <div id="panelBox" style="display:none;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <span style="font-size:0.85rem;color:var(--muted);">إدارة محلية (تتحفظ في المتصفح)</span>
-          <button class="btn btn-red" id="logoutBtn">خروج</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:0.84rem;color:var(--muted);">إضافة وتعديل القفاطين</span>
+          <button type="button" class="btn btn-red" id="logoutBtn">خروج</button>
         </div>
 
         <form id="addForm">
@@ -503,20 +519,20 @@
               <option value="جوهرة">جوهرة</option>
               <option value="تكشيطة">تكشيطة</option>
             </select>
-            <input type="text" id="fSize" required placeholder="المقاس (مثال: M / L / XL)" />
+            <input type="text" id="fSize" required placeholder="المقاس (مثال: XL)" />
             <input type="number" id="fPrice" required min="0" placeholder="الثمن (درهم)" />
-            <input type="text" id="fColor" placeholder="اللون (مثال: ذهبي)" />
-            <select id="fReserved">
+            <select id="fReserved" class="span-2">
               <option value="false">متاح</option>
               <option value="true">محجوز (أحمر)</option>
             </select>
             <input class="span-2" type="file" id="fFiles" accept="image/*" multiple />
             <input class="span-2" type="url" id="fUrl" placeholder="أو رابط صورة مباشر (اختياري)" />
           </div>
-          <button class="btn btn-gold" style="width:100%;margin-top:12px;" type="submit">نشر</button>
+          <button class="btn btn-gold" id="publishBtn" style="width:100%;margin-top:10px;" type="submit">نشر</button>
+          <p id="adminMsg" style="margin:6px 0 0;font-size:0.86rem;"></p>
         </form>
 
-        <div id="adminList" style="margin-top:18px;"></div>
+        <div id="adminList" style="margin-top:14px;"></div>
       </div>
     </div>
   </div>
@@ -524,28 +540,30 @@
   <script>
     (function () {
       const WA_NUMBER = "212658160986";
-      const STORAGE_KEY = "najma_caftan_items_v1";
-      const ADMIN_KEY = "najma_caftan_auth_v1";
+      const STORAGE_KEY = "najma_caftan_items_v2";
+      const AUTH_KEY = "najma_caftan_auth_v2";
       const ADMIN_PASS = "najma_hassena";
 
-      function svgPlaceholder(title, accent) {
+      function svgPlaceholder(title) {
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
           <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#2c1235"/><stop offset="100%" stop-color="#110715"/>
+            <stop offset="0%" stop-color="#2c1235"/><stop offset="100%" stop-color="#140818"/>
           </linearGradient></defs>
           <rect width="600" height="800" fill="url(#g)"/>
-          <rect x="34" y="34" width="532" height="732" rx="28" fill="none" stroke="${accent}" stroke-opacity="0.55" stroke-width="3"/>
-          <text x="300" y="365" text-anchor="middle" fill="#f7e7b7" font-size="44" font-family="serif">♛ قفطان نجمة ♛</text>
-          <text x="300" y="435" text-anchor="middle" fill="#e6cfa0" font-size="30" font-family="sans-serif">${title}</text>
+          <rect x="30" y="30" width="540" height="740" rx="26" fill="none" stroke="#d6ad46" stroke-width="4"/>
+          <text x="300" y="370" text-anchor="middle" fill="#f7e7b7" font-size="44" font-family="serif">♛ قفطان نجمة ♛</text>
+          <text x="300" y="435" text-anchor="middle" fill="#fff3d6" font-size="30" font-family="sans-serif">${title}</text>
         </svg>`;
         return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
       }
 
       const DEFAULT_ITEMS = [
-        { id: "d1", title: "قفطان سوسي ملكي", audience: "adults", style: "أمازيغي", size: "L", price: 1400, reserved: false, images: [svgPlaceholder("أمازيغي سوسي", "#d6ad46")] },
-        { id: "d2", title: "قفطان مخمل مطروز", audience: "adults", style: "مغربي تقليدي", size: "M", price: 1850, reserved: true, images: [svgPlaceholder("مغربي تقليدي", "#d6ad46")] },
-        { id: "d3", title: "قفطان جوهرة لؤلؤي", audience: "adults", style: "جوهرة", size: "XL", price: 1600, reserved: false, images: [svgPlaceholder("جوهرة ملكية", "#d6ad46")] },
-        { id: "d4", title: "قفطان بناتي أمازيغي", audience: "kids", style: "أمازيغي", size: "6-8 سنوات", price: 450, reserved: false, images: [svgPlaceholder("صغار أمازيغي", "#d6ad46")] }
+        { id: "d1", title: "قفطان سوسي ملكي", audience: "adults", style: "أمازيغي", size: "XL", price: 1400, reserved: false, images: [svgPlaceholder("أمازيغي سوسي")] },
+        { id: "d2", title: "قفطان مخمل مطروز", audience: "adults", style: "مغربي تقليدي", size: "L", price: 1850, reserved: true, images: [svgPlaceholder("مغربي تقليدي")] },
+        { id: "d3", title: "قفطان عصري ذهبي", audience: "adults", style: "عصري ملكي", size: "M", price: 1700, reserved: false, images: [svgPlaceholder("عصري ملكي")] },
+        { id: "d4", title: "قفطان جوهرة لؤلؤي", audience: "adults", style: "جوهرة", size: "XL", price: 1600, reserved: false, images: [svgPlaceholder("جوهرة ملكية")] },
+        { id: "d5", title: "تكشيطة ملكية", audience: "adults", style: "تكشيطة", size: "L", price: 2200, reserved: false, images: [svgPlaceholder("تكشيطة")] },
+        { id: "d6", title: "قفطان بناتي أمازيغي", audience: "kids", style: "أمازيغي", size: "8 سنوات", price: 450, reserved: false, images: [svgPlaceholder("صغار أمازيغي")] }
       ];
 
       function loadItems() {
@@ -560,7 +578,12 @@
       }
 
       function saveItems() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (_) {}
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+          return true;
+        } catch (_) {
+          return false;
+        }
       }
 
       let items = loadItems();
@@ -578,7 +601,12 @@
 
       function getPhotos(it) {
         if (Array.isArray(it.images) && it.images.length) return it.images;
-        return it.imageUrl ? [it.imageUrl] : [svgPlaceholder(it.title || "قفطان", "#d6ad46")];
+        return [svgPlaceholder(it.title || "قفطان")];
+      }
+
+      function syncChips() {
+        document.querySelectorAll(".aud-chip").forEach(b => b.classList.toggle("active", b.dataset.audience === audience));
+        document.querySelectorAll(".style-item").forEach(b => b.classList.toggle("active", b.dataset.style === style));
       }
 
       function renderGrid() {
@@ -603,16 +631,11 @@
             </div>
             <div class="card-body">
               <h3 class="card-name">${esc(it.title || "قفطان")}</h3>
-              <div class="meta-line">
-                <span class="price">${Number(it.price || 0)} د.م</span>
-                <span class="size">${esc(it.size || "-")}</span>
-              </div>
-              <button class="open-btn">عرض الصور والطلب</button>
+              <span class="card-size">${esc(it.size || "-")}</span>
+              <div class="card-price">${Number(it.price || 0)} د.م</div>
             </div>
           `;
-          card.querySelector(".thumb").addEventListener("click", () => openLightbox(it));
-          card.querySelector(".card-name").addEventListener("click", () => openLightbox(it));
-          card.querySelector(".open-btn").addEventListener("click", () => openLightbox(it));
+          card.addEventListener("click", () => openLightbox(it));
           grid.appendChild(card);
         });
       }
@@ -645,9 +668,9 @@
 
       function updateWaLink() {
         if (!activeItem) return;
-        const actionText = requestMode === "كراء" ? "نكريه" : "ناخدو";
+        const action = requestMode === "كراء" ? "نكريه" : "ناخدو";
         const text = encodeURIComponent(
-          `السلام عليكم قفطان نجمة (@najma_caftan_l)، بغيت هاد القفطان ${actionText}: ${activeItem.title} | المقاس: ${activeItem.size} | الثمن: ${activeItem.price} درهم`
+          `السلام عليكم قفطان نجمة (@najma_caftan_l)، بغيت هاد القفطان ${action}: ${activeItem.title} | المقاس: ${activeItem.size} | الثمن: ${activeItem.price} درهم`
         );
         document.getElementById("lbWaBtn").href = `https://wa.me/${WA_NUMBER}?text=${text}`;
         document.getElementById("lbWaBtn").textContent =
@@ -682,53 +705,56 @@
 
       document.querySelectorAll(".aud-chip").forEach(btn => {
         btn.addEventListener("click", () => {
-          document.querySelectorAll(".aud-chip").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
           audience = btn.dataset.audience;
+          syncChips();
           renderGrid();
         });
       });
 
       document.querySelectorAll(".style-item").forEach(btn => {
         btn.addEventListener("click", () => {
-          document.querySelectorAll(".style-item").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
           style = btn.dataset.style;
+          syncChips();
           renderGrid();
         });
       });
 
       const adminModal = document.getElementById("adminModal");
       function syncAuthUI() {
-        const authed = sessionStorage.getItem(ADMIN_KEY) === "1";
-        document.getElementById("loginBox").style.display = authed ? "none" : "block";
-        document.getElementById("panelBox").style.display = authed ? "block" : "none";
+        const ok = sessionStorage.getItem(AUTH_KEY) === "1";
+        document.getElementById("loginBox").style.display = ok ? "none" : "block";
+        document.getElementById("panelBox").style.display = ok ? "block" : "none";
       }
 
-      document.getElementById("openAdmin").addEventListener("click", () => { syncAuthUI(); adminModal.classList.add("open"); });
+      document.getElementById("openAdmin").addEventListener("click", () => {
+        document.getElementById("loginMsg").textContent = "";
+        document.getElementById("adminMsg").textContent = "";
+        syncAuthUI();
+        renderAdminList();
+        adminModal.classList.add("open");
+      });
       document.getElementById("closeAdmin").addEventListener("click", () => adminModal.classList.remove("open"));
+      adminModal.addEventListener("click", e => { if (e.target === adminModal) adminModal.classList.remove("open"); });
 
       document.getElementById("loginBtn").addEventListener("click", () => {
-        const pass = document.getElementById("passInput").value;
-        const msg = document.getElementById("loginMsg");
+        const pass = document.getElementById("passInput").value.trim();
         if (pass === ADMIN_PASS) {
-          sessionStorage.setItem(ADMIN_KEY, "1");
-          msg.textContent = "";
+          sessionStorage.setItem(AUTH_KEY, "1");
           syncAuthUI();
           renderAdminList();
         } else {
-          msg.textContent = "الرمز غير صحيح.";
+          document.getElementById("loginMsg").textContent = "الرمز غير صحيح.";
         }
       });
 
       document.getElementById("logoutBtn").addEventListener("click", () => {
-        sessionStorage.removeItem(ADMIN_KEY);
+        sessionStorage.removeItem(AUTH_KEY);
         syncAuthUI();
       });
 
       async function compressFiles(fileList) {
         const out = [];
-        for (const file of Array.from(fileList || []).slice(0, 4)) {
+        for (const file of Array.from(fileList || []).slice(0, 3)) {
           const dataUrl = await new Promise(res => {
             const r = new FileReader();
             r.onload = () => res(r.result);
@@ -740,38 +766,70 @@
             im.src = dataUrl;
           });
           const canvas = document.createElement("canvas");
-          const scale = Math.min(1, 820 / (img.width || 820));
-          canvas.width = (img.width || 820) * scale;
-          canvas.height = (img.height || 1000) * scale;
+          const scale = Math.min(1, 560 / (img.width || 560));
+          canvas.width = Math.max(1, Math.round((img.width || 560) * scale));
+          canvas.height = Math.max(1, Math.round((img.height || 740) * scale));
           canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          out.push(canvas.toDataURL("image/jpeg", 0.74));
+          out.push(canvas.toDataURL("image/jpeg", 0.55));
         }
         return out;
       }
 
       document.getElementById("addForm").addEventListener("submit", async e => {
         e.preventDefault();
-        const title = document.getElementById("fTitle").value.trim();
-        const aud = document.getElementById("fAudience").value;
-        const st = document.getElementById("fStyle").value;
-        const files = document.getElementById("fFiles").files;
-        const urlVal = document.getElementById("fUrl").value.trim();
-        const images = files.length ? await compressFiles(files) : (urlVal ? [urlVal] : [svgPlaceholder(title, "#d6ad46")]);
+        const msg = document.getElementById("adminMsg");
+        const pubBtn = document.getElementById("publishBtn");
+        pubBtn.disabled = true;
+        msg.style.color = "#7e5912";
+        msg.textContent = "جاري النشر...";
 
-        items.unshift({
-          id: "d_" + Date.now(),
-          title,
-          audience: aud,
-          style: st,
-          size: document.getElementById("fSize").value.trim(),
-          price: Number(document.getElementById("fPrice").value || 0),
-          reserved: document.getElementById("fReserved").value === "true",
-          images
-        });
-        saveItems();
-        renderGrid();
-        renderAdminList();
-        e.target.reset();
+        try {
+          const title = document.getElementById("fTitle").value.trim();
+          const aud = document.getElementById("fAudience").value;
+          const st = document.getElementById("fStyle").value;
+          const files = document.getElementById("fFiles").files;
+          const urlVal = document.getElementById("fUrl").value.trim();
+
+          let images = [svgPlaceholder(title)];
+          if (files && files.length) {
+            images = await compressFiles(files);
+          } else if (urlVal) {
+            images = [urlVal];
+          }
+
+          const newItem = {
+            id: "d_" + Date.now(),
+            title,
+            audience: aud,
+            style: st,
+            size: document.getElementById("fSize").value.trim(),
+            price: Number(document.getElementById("fPrice").value || 0),
+            reserved: document.getElementById("fReserved").value === "true",
+            images
+          };
+
+          items.unshift(newItem);
+          if (!saveItems()) {
+            items.shift();
+            msg.style.color = "#b51329";
+            msg.textContent = "المساحة عمرات من الصور. جرّب صورة وحدة أو رابط.";
+            return;
+          }
+
+          audience = aud;
+          style = st;
+          syncChips();
+          renderGrid();
+          renderAdminList();
+          e.target.reset();
+          msg.style.color = "#139249";
+          msg.textContent = "تنشر القفطان بنجاح.";
+        } catch (_) {
+          msg.style.color = "#b51329";
+          msg.textContent = "وقع خطأ أثناء النشر.";
+        } finally {
+          pubBtn.disabled = false;
+        }
       });
 
       function renderAdminList() {
@@ -783,11 +841,11 @@
           row.innerHTML = `
             <div>
               <strong>${esc(it.title || "")}</strong>
-              <div style="font-size:0.8rem;color:var(--muted);">${it.audience === "kids" ? "الصغار" : "الكبار"} • ${esc(it.size || "-")} • ${it.reserved ? "محجوز" : "متاح"}</div>
+              <div style="font-size:0.78rem;color:var(--muted);">${it.audience === "kids" ? "الصغار" : "الكبار"} • ${esc(it.style || "")} • ${esc(it.size || "-")} • ${it.reserved ? "محجوز" : "متاح"}</div>
             </div>
             <div style="display:flex;gap:6px;">
-              <button class="btn btn-dark" data-t="${it.id}">${it.reserved ? "تحرير" : "محجوز"}</button>
-              <button class="btn btn-red" data-d="${it.id}">حذف</button>
+              <button type="button" class="btn btn-dark" data-t="${it.id}">${it.reserved ? "تحرير" : "محجوز"}</button>
+              <button type="button" class="btn btn-red" data-d="${it.id}">حذف</button>
             </div>
           `;
           row.querySelector("[data-t]").addEventListener("click", () => {
@@ -802,6 +860,7 @@
         });
       }
 
+      syncChips();
       renderGrid();
       renderAdminList();
     })();
