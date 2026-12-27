@@ -270,7 +270,7 @@
     .lightbox-box {
       width: 100%;
       max-width: 520px;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.78);
       border: 1.5px solid var(--gold);
       border-radius: 20px;
       padding: 14px;
@@ -282,7 +282,7 @@
       position: relative;
       border-radius: 14px;
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.6);
       aspect-ratio: 4 / 5;
     }
     .gallery-stage img { width: 100%; height: 100%; object-fit: contain; }
@@ -295,7 +295,7 @@
       height: 36px;
       border-radius: 50%;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       color: var(--ink);
       font-size: 1.25rem;
       cursor: pointer;
@@ -304,7 +304,7 @@
     .nav-arrow.next { left: 8px; }
 
     .thumbs-row { display: flex; justify-content: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-    .thumbs-row img { width: 46px; height: 58px; object-fit: cover; border-radius: 7px; border: 2px solid transparent; cursor: pointer; }
+    .thumbs-row img { width: 48px; height: 60px; object-fit: cover; border-radius: 7px; border: 2px solid transparent; cursor: pointer; }
     .thumbs-row img.active { border-color: var(--gold); }
 
     .mode-row { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
@@ -383,8 +383,8 @@
 
     .modal-card {
       width: 100%;
-      max-width: 540px;
-      max-height: 88vh;
+      max-width: 560px;
+      max-height: 90vh;
       overflow-y: auto;
       background: #ffffff;
       color: var(--ink);
@@ -396,14 +396,30 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .span-2 { grid-column: 1 / -1; }
 
+    .photo-box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px;
+      background: #fcfaf5;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .photo-box label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #7e5912;
+    }
+
     .modal-card input, .modal-card select {
       width: 100%;
-      padding: 9px 11px;
+      padding: 8px 10px;
       border-radius: 10px;
       border: 1px solid var(--line);
-      background: #faf7f2;
+      background: #ffffff;
       color: var(--ink);
       font-family: inherit;
+      font-size: 0.88rem;
     }
 
     .btn { border: none; border-radius: 10px; padding: 9px 12px; font-family: inherit; font-weight: 800; cursor: pointer; }
@@ -534,9 +550,25 @@
               <option value="false">متاح</option>
               <option value="true">محجوز (أحمر)</option>
             </select>
-            <input class="span-2" type="file" id="fFiles" accept="image/*" multiple />
-            <input class="span-2" type="url" id="fUrl" placeholder="أو رابط صورة مباشر (اختياري)" />
+
+            <div class="photo-box">
+              <label for="fFrontFile">1. صورة من القدام (إجبارية)</label>
+              <input type="file" id="fFrontFile" accept="image/*" required />
+              <input type="url" id="fFrontUrl" placeholder="أو رابط صورة القدام (اختياري)" />
+            </div>
+
+            <div class="photo-box">
+              <label for="fBackFile">2. صورة من اللور (الظهر)</label>
+              <input type="file" id="fBackFile" accept="image/*" />
+              <input type="url" id="fBackUrl" placeholder="أو رابط صورة اللور (اختياري)" />
+            </div>
+
+            <div class="photo-box span-2">
+              <label for="fExtraFiles">3. صور إضافية (اختياري)</label>
+              <input type="file" id="fExtraFiles" accept="image/*" multiple />
+            </div>
           </div>
+
           <button class="btn btn-gold" id="publishBtn" style="width:100%;margin-top:10px;" type="submit">نشر</button>
           <p id="adminMsg" style="margin:6px 0 0;font-size:0.86rem;"></p>
         </form>
@@ -558,16 +590,15 @@
 
     const WA_NUMBER = "212658160986";
 
-    // حط هنا معلومات مشروع najma kftan من Firebase Console -> Project settings
     const firebaseConfig = {
-      apiKey: "PUT_YOUR_API_KEY",
-      authDomain: "PUT_YOUR_AUTH_DOMAIN",
-      projectId: "PUT_YOUR_PROJECT_ID",
-      storageBucket: "PUT_YOUR_STORAGE_BUCKET",
-      messagingSenderId: "PUT_YOUR_SENDER_ID",
-      appId: "PUT_YOUR_APP_ID"
-    };
-
+  apiKey: "AIzaSyBGqWT9Y1ecWDYQb97NxAqSIRjZOpSguUgg",
+  authDomain: "najma-kftan.firebaseapp.com",
+  projectId: "najma-kftan",
+  storageBucket: "najma-kftan.firebasestorage.app",
+  messagingSenderId: "239390464727",
+  appId: "1:239390464727:web:ca7ca23fe06a89b091ee92",
+  measurementId: "G-CQ54P9WKSE"
+};
     function svgPlaceholder(title) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
         <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
@@ -596,8 +627,11 @@
 
     function getPhotos(it) {
       if (Array.isArray(it.images) && it.images.length) return it.images;
-      if (it.imageUrl) return [it.imageUrl];
-      return [svgPlaceholder(it.title || "قفطان")];
+      const arr = [];
+      if (it.frontImage) arr.push(it.frontImage);
+      if (it.backImage) arr.push(it.backImage);
+      if (!arr.length && it.imageUrl) arr.push(it.imageUrl);
+      return arr.length ? arr : [svgPlaceholder(it.title || "قفطان")];
     }
 
     function syncChips() {
@@ -656,6 +690,7 @@
       photos.forEach((src, i) => {
         const im = document.createElement("img");
         im.src = src;
+        im.title = i === 0 ? "القدام" : i === 1 ? "اللور" : `صورة ${i + 1}`;
         if (i === galleryIdx) im.classList.add("active");
         im.addEventListener("click", () => { galleryIdx = i; renderGallery(); });
         thumbs.appendChild(im);
@@ -724,136 +759,138 @@
     document.getElementById("closeAdmin").addEventListener("click", () => adminModal.classList.remove("open"));
     adminModal.addEventListener("click", e => { if (e.target === adminModal) adminModal.classList.remove("open"); });
 
-    const hasConfig = !String(firebaseConfig.apiKey || "").startsWith("PUT_YOUR_");
     const banner = document.getElementById("syncBanner");
-    let db = null, auth = null, dressesCol = null;
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const dressesCol = collection(db, "dresses");
 
-    if (!hasConfig) {
-      banner.style.display = "block";
-      banner.textContent = "مفاتيح Firebase مازال ما تحطاتش في firebaseConfig.";
+    onSnapshot(query(dressesCol, orderBy("createdAt", "desc")), (snap) => {
+      banner.style.display = "none";
+      items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderGrid();
-    } else {
-      const app = initializeApp(firebaseConfig);
-      db = getFirestore(app);
-      auth = getAuth(app);
-      dressesCol = collection(db, "dresses");
+      renderAdminList();
+    }, (err) => {
+      banner.style.display = "block";
+      banner.textContent = "خطأ في الاتصال بـ Firestore: " + (err?.code || "permission-denied");
+      renderGrid();
+    });
 
-      onSnapshot(query(dressesCol, orderBy("createdAt", "desc")), (snap) => {
-        banner.style.display = "none";
-        items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderGrid();
+    onAuthStateChanged(auth, (user) => {
+      document.getElementById("loginBox").style.display = user ? "none" : "block";
+      document.getElementById("panelBox").style.display = user ? "block" : "none";
+      if (user) {
+        document.getElementById("whoSpan").textContent = user.email || "";
         renderAdminList();
-      }, (err) => {
-        banner.style.display = "block";
-        banner.textContent = "خطأ في الاتصال بـ Firestore: " + (err?.code || "permission-denied");
-        renderGrid();
-      });
-
-      onAuthStateChanged(auth, (user) => {
-        document.getElementById("loginBox").style.display = user ? "none" : "block";
-        document.getElementById("panelBox").style.display = user ? "block" : "none";
-        if (user) {
-          document.getElementById("whoSpan").textContent = user.email || "";
-          renderAdminList();
-        }
-      });
-
-      document.getElementById("loginBtn").addEventListener("click", async () => {
-        const email = document.getElementById("emailInput").value.trim();
-        const pass = document.getElementById("passInput").value;
-        const msg = document.getElementById("loginMsg");
-        msg.textContent = "";
-        try {
-          await signInWithEmailAndPassword(auth, email, pass);
-        } catch (e) {
-          msg.textContent = e?.code || "تعذر تسجيل الدخول.";
-        }
-      });
-
-      document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
-
-      async function compressFiles(fileList) {
-        const out = [];
-        for (const file of Array.from(fileList || []).slice(0, 3)) {
-          const dataUrl = await new Promise(res => {
-            const r = new FileReader();
-            r.onload = () => res(r.result);
-            r.readAsDataURL(file);
-          });
-          const img = await new Promise(res => {
-            const im = new Image();
-            im.onload = () => res(im);
-            im.src = dataUrl;
-          });
-          const canvas = document.createElement("canvas");
-          const scale = Math.min(1, 560 / (img.width || 560));
-          canvas.width = Math.max(1, Math.round((img.width || 560) * scale));
-          canvas.height = Math.max(1, Math.round((img.height || 740) * scale));
-          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          out.push(canvas.toDataURL("image/jpeg", 0.55));
-        }
-        return out;
       }
+    });
 
-      document.getElementById("addForm").addEventListener("submit", async e => {
-        e.preventDefault();
-        const msg = document.getElementById("adminMsg");
-        const pubBtn = document.getElementById("publishBtn");
-        pubBtn.disabled = true;
-        msg.style.color = "#7e5912";
-        msg.textContent = "جاري النشر في Firestore...";
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      const email = document.getElementById("emailInput").value.trim();
+      const pass = document.getElementById("passInput").value;
+      const msg = document.getElementById("loginMsg");
+      msg.textContent = "";
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        msg.textContent = e?.code || "تعذر تسجيل الدخول.";
+      }
+    });
 
-        try {
-          const title = document.getElementById("fTitle").value.trim();
-          const aud = document.getElementById("fAudience").value;
-          const st = document.getElementById("fStyle").value;
-          const files = document.getElementById("fFiles").files;
-          const urlVal = document.getElementById("fUrl").value.trim();
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
 
-          let images = [svgPlaceholder(title)];
-          if (files && files.length) {
-            images = await compressFiles(files);
-          } else if (urlVal) {
-            images = [urlVal];
-          }
-
-          await addDoc(dressesCol, {
-            title,
-            audience: aud,
-            style: st,
-            size: document.getElementById("fSize").value.trim(),
-            price: Number(document.getElementById("fPrice").value || 0),
-            reserved: document.getElementById("fReserved").value === "true",
-            images,
-            imageUrl: images[0],
-            createdAt: serverTimestamp()
-          });
-
-          audience = aud;
-          style = st;
-          syncChips();
-          e.target.reset();
-          msg.style.color = "#139249";
-          msg.textContent = "تنشر القفطان بنجاح في Firebase.";
-        } catch (err) {
-          msg.style.color = "#b51329";
-          msg.textContent = "فشل النشر: " + (err?.code || "تأكد من الصلاحيات أو حجم الصورة.");
-        } finally {
-          pubBtn.disabled = false;
-        }
+    async function compressOneFile(file) {
+      const dataUrl = await new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result);
+        r.onerror = rej;
+        r.readAsDataURL(file);
       });
+      const img = await new Promise((res, rej) => {
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = rej;
+        im.src = dataUrl;
+      });
+      const canvas = document.createElement("canvas");
+      const scale = Math.min(1, 480 / (img.width || 480));
+      canvas.width = Math.max(1, Math.round((img.width || 480) * scale));
+      canvas.height = Math.max(1, Math.round((img.height || 640) * scale));
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL("image/jpeg", 0.50);
     }
+
+    async function resolveSlot(fileInputId, urlInputId, fallbackTitle) {
+      const file = document.getElementById(fileInputId).files?.[0];
+      const url = document.getElementById(urlInputId).value.trim();
+      if (file) return await compressOneFile(file);
+      if (url) return url;
+      return fallbackTitle ? svgPlaceholder(fallbackTitle) : "";
+    }
+
+    document.getElementById("addForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const msg = document.getElementById("adminMsg");
+      const pubBtn = document.getElementById("publishBtn");
+      pubBtn.disabled = true;
+      msg.style.color = "#7e5912";
+      msg.textContent = "جاري تجهيز الصور والنشر...";
+
+      try {
+        const title = document.getElementById("fTitle").value.trim();
+        const aud = document.getElementById("fAudience").value;
+        const st = document.getElementById("fStyle").value;
+
+        const frontImage = await resolveSlot("fFrontFile", "fFrontUrl", title);
+        const backImage = await resolveSlot("fBackFile", "fBackUrl", "");
+
+        const extraFiles = Array.from(document.getElementById("fExtraFiles").files || []).slice(0, 2);
+        const extraImages = [];
+        for (const f of extraFiles) {
+          extraImages.push(await compressOneFile(f));
+        }
+
+        const images = [frontImage, backImage, ...extraImages].filter(Boolean);
+
+        await addDoc(dressesCol, {
+          title,
+          audience: aud,
+          style: st,
+          size: document.getElementById("fSize").value.trim(),
+          price: Number(document.getElementById("fPrice").value || 0),
+          reserved: document.getElementById("fReserved").value === "true",
+          frontImage,
+          backImage: backImage || "",
+          images,
+          imageUrl: frontImage,
+          createdAt: serverTimestamp()
+        });
+
+        audience = aud;
+        style = st;
+        syncChips();
+        e.target.reset();
+        msg.style.color = "#139249";
+        msg.textContent = `تنشر القفطان بـ ${images.length} صور في Firebase.`;
+      } catch (err) {
+        msg.style.color = "#b51329";
+        msg.textContent = "فشل النشر: " + (err?.code || "تأكد من حجم الصور أو صلاحيات Firestore.");
+      } finally {
+        pubBtn.disabled = false;
+      }
+    });
 
     function renderAdminList() {
       const box = document.getElementById("adminList");
       box.innerHTML = "";
       items.forEach(it => {
+        const count = getPhotos(it).length;
         const row = document.createElement("div");
         row.className = "row-item";
         row.innerHTML = `
           <div>
             <strong>${esc(it.title || "")}</strong>
-            <div style="font-size:0.78rem;color:var(--muted);">${it.audience === "kids" ? "الصغار" : "الكبار"} • ${esc(it.style || "")} • ${esc(it.size || "-")} • ${it.reserved ? "محجوز" : "متاح"}</div>
+            <div style="font-size:0.78rem;color:var(--muted);">${it.audience === "kids" ? "الصغار" : "الكبار"} • ${esc(it.style || "")} • ${esc(it.size || "-")} • ${count} صور • ${it.reserved ? "محجوز" : "متاح"}</div>
           </div>
           <div style="display:flex;gap:6px;">
             <button type="button" class="btn btn-dark" data-t="${it.id}">${it.reserved ? "تحرير" : "محجوز"}</button>
@@ -861,11 +898,9 @@
           </div>
         `;
         row.querySelector("[data-t]").addEventListener("click", async () => {
-          if (!db) return;
           await updateDoc(doc(db, "dresses", it.id), { reserved: !it.reserved });
         });
         row.querySelector("[data-d]").addEventListener("click", async () => {
-          if (!db) return;
           await deleteDoc(doc(db, "dresses", it.id));
         });
         box.appendChild(row);
