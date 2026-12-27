@@ -552,8 +552,8 @@
             </select>
 
             <div class="photo-box">
-              <label for="fFrontFile">1. صورة من القدام (إجبارية)</label>
-              <input type="file" id="fFrontFile" accept="image/*" required />
+              <label for="fFrontFile">1. صورة من القدام</label>
+              <input type="file" id="fFrontFile" accept="image/*" />
               <input type="url" id="fFrontUrl" placeholder="أو رابط صورة القدام (اختياري)" />
             </div>
 
@@ -591,14 +591,18 @@
     const WA_NUMBER = "212658160986";
 
     const firebaseConfig = {
-  apiKey: "AIzaSyBGqWT9Y1ecWDYQb97NxAqSIRjZOpSguUgg",
-  authDomain: "najma-kftan.firebaseapp.com",
-  projectId: "najma-kftan",
-  storageBucket: "najma-kftan.firebasestorage.app",
-  messagingSenderId: "239390464727",
-  appId: "1:239390464727:web:ca7ca23fe06a89b091ee92",
-  measurementId: "G-CQ54P9WKSE"
+  apiKey: "AIzaSyCesauzVMq23x5zIxcEhQqqk-qIZibLdgI",
+  authDomain: "qoftan.firebaseapp.com",
+  projectId: "qoftan",
+  storageBucket: "qoftan.firebasestorage.app",
+  messagingSenderId: "268079258695",
+  appId: "1:268079258695:web:3d6c2f228137d4da1ce562",
+  measurementId: "G-9LNB9X5JS1"
 };
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
     function svgPlaceholder(title) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
         <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
@@ -607,7 +611,7 @@
         <rect width="600" height="800" fill="url(#g)"/>
         <rect x="30" y="30" width="540" height="740" rx="26" fill="none" stroke="#d6ad46" stroke-width="4"/>
         <text x="300" y="370" text-anchor="middle" fill="#f7e7b7" font-size="44" font-family="serif">♛ قفطان نجمة ♛</text>
-        <text x="300" y="435" text-anchor="middle" fill="#fff3d6" font-size="30" font-family="sans-serif">${title}</text>
+        <text x="300" y="435" text-anchor="middle" fill="#fff3d6" font-size="30" font-family="sans-serif">${esc(title)}</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
@@ -620,7 +624,7 @@
     let requestMode = "شراء";
 
     function esc(s) {
-      return String(s).replace(/[&<>"']/g, c => ({
+      return String(s || "").replace(/[&<>"']/g, c => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[c]));
     }
@@ -642,98 +646,137 @@
     function renderGrid() {
       const grid = document.getElementById("grid");
       const empty = document.getElementById("emptyState");
-      grid.innerHTML = "";
+      const filtered = items.filter(it => (it.audience || "adults") === audience && (it.style || "أمازيغي") === style);
 
-      const filtered = items.filter(it =>
-        (it.audience || "adults") === audience && (it.style || "أمازيغي") === style
-      );
+      if (!filtered.length) {
+        grid.innerHTML = "";
+        empty.style.display = "block";
+        return;
+      }
+      empty.style.display = "none";
 
-      empty.style.display = filtered.length ? "none" : "block";
-
-      filtered.forEach(it => {
+      grid.innerHTML = filtered.map(it => {
         const photos = getPhotos(it);
-        const card = document.createElement("article");
-        card.className = `card ${it.reserved ? "reserved" : ""}`;
-        card.innerHTML = `
-          <div class="thumb">
-            ${it.reserved ? `<div class="reserved-tag">محجوز</div>` : ""}
-            <img src="${photos[0]}" alt="${esc(it.title || "")}" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <h3 class="card-name">${esc(it.title || "قفطان")}</h3>
-            <span class="card-size">${esc(it.size || "-")}</span>
-            <div class="card-price">${Number(it.price || 0)} د.م</div>
-          </div>
+        const isReserved = Boolean(it.reserved);
+        return `
+          <article class="card ${isReserved ? "reserved" : ""}" data-id="${esc(it.id)}">
+            <div class="thumb">
+              ${isReserved ? `<div class="reserved-tag">محجوز</div>` : ""}
+              <img src="${esc(photos[0])}" alt="${esc(it.title || "قفطان")}" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">${esc(it.title || "قفطان")}</h3>
+              <span class="card-size">المقاس: ${esc(it.size || "-")}</span>
+              <div class="card-price">${esc(it.price || 0)} درهم</div>
+            </div>
+          </article>
         `;
-        card.addEventListener("click", () => openLightbox(it));
-        grid.appendChild(card);
+      }).join("");
+
+      grid.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("click", () => {
+          const found = items.find(x => x.id === card.dataset.id);
+          if (found) openLightbox(found);
+        });
+      });
+    }
+
+    function updateWaLink() {
+      if (!activeItem) return;
+      const msg = `السلام عليكم قفطان نجمة، ${requestMode === "كراء" ? "بغيت نكري" : "بغيت ناخد"} الموديل: ${activeItem.title || ""} (المقاس: ${activeItem.size || ""}، الثمن: ${activeItem.price || 0} درهم)`;
+      document.getElementById("lbWaBtn").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderLightboxGallery() {
+      if (!activeItem) return;
+      const photos = getPhotos(activeItem);
+      galleryIdx = ((galleryIdx % photos.length) + photos.length) % photos.length;
+      document.getElementById("lbImg").src = photos[galleryIdx];
+
+      const thumbs = document.getElementById("lbThumbs");
+      thumbs.innerHTML = photos.map((src, i) =>
+        `<img src="${esc(src)}" class="${i === galleryIdx ? "active" : ""}" data-i="${i}" alt="" />`
+      ).join("");
+      thumbs.querySelectorAll("img").forEach(img => {
+        img.addEventListener("click", () => {
+          galleryIdx = Number(img.dataset.i);
+          renderLightboxGallery();
+        });
       });
     }
 
     function openLightbox(it) {
       activeItem = it;
       galleryIdx = 0;
+      requestMode = "شراء";
+      document.querySelectorAll(".mode-chip").forEach(c => c.classList.toggle("active", c.dataset.mode === requestMode));
       document.getElementById("lbTitle").textContent = it.title || "قفطان";
-      document.getElementById("lbMeta").textContent =
-        `${it.audience === "kids" ? "الصغار" : "الكبار"} • ${it.style || ""} • المقاس: ${it.size || "-"} • ${it.price || 0} د.م`;
-      renderGallery();
+      document.getElementById("lbMeta").textContent = `${it.style || ""} · المقاس: ${it.size || "-"} · ${it.price || 0} درهم ${it.reserved ? "· (محجوز)" : ""}`;
+      renderLightboxGallery();
       updateWaLink();
       document.getElementById("lightbox").classList.add("open");
     }
 
-    function renderGallery() {
-      if (!activeItem) return;
-      const photos = getPhotos(activeItem);
-      document.getElementById("lbImg").src = photos[galleryIdx] || photos[0];
-      const thumbs = document.getElementById("lbThumbs");
-      thumbs.innerHTML = "";
-      photos.forEach((src, i) => {
-        const im = document.createElement("img");
-        im.src = src;
-        im.title = i === 0 ? "القدام" : i === 1 ? "اللور" : `صورة ${i + 1}`;
-        if (i === galleryIdx) im.classList.add("active");
-        im.addEventListener("click", () => { galleryIdx = i; renderGallery(); });
-        thumbs.appendChild(im);
+    function fileToCompressedDataUrl(file, maxW = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
       });
     }
 
-    function updateWaLink() {
-      if (!activeItem) return;
-      const action = requestMode === "كراء" ? "نكريه" : "ناخدو";
-      const text = encodeURIComponent(
-        `السلام عليكم قفطان نجمة (@najma_caftan_l)، بغيت هاد القفطان ${action}: ${activeItem.title} | المقاس: ${activeItem.size} | الثمن: ${activeItem.price} درهم`
-      );
-      document.getElementById("lbWaBtn").href = `https://wa.me/${WA_NUMBER}?text=${text}`;
-      document.getElementById("lbWaBtn").textContent =
-        requestMode === "كراء" ? "إرسال طلب الكراء في واتساب" : "إرسال طلب الشراء في واتساب";
+    function renderAdminList() {
+      const box = document.getElementById("adminList");
+      if (!items.length) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:0.86rem;">ما كاين حتى موديل دابا.</p>`;
+        return;
+      }
+      box.innerHTML = items.map(it => `
+        <div class="row-item">
+          <div>
+            <strong>${esc(it.title || "")}</strong>
+            <div style="font-size:0.78rem;color:var(--muted);">${esc(it.audience || "")} · ${esc(it.style || "")} · ${esc(it.price || 0)} درهم</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-dark toggle-res" data-id="${esc(it.id)}" data-res="${Boolean(it.reserved)}">
+              ${it.reserved ? "إتاحة" : "حجز"}
+            </button>
+            <button type="button" class="btn btn-red del-item" data-id="${esc(it.id)}">حذف</button>
+          </div>
+        </div>
+      `).join("");
+
+      box.querySelectorAll(".toggle-res").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const cur = btn.dataset.res === "true";
+          await updateDoc(doc(db, "caftans", btn.dataset.id), { reserved: !cur });
+        });
+      });
+
+      box.querySelectorAll(".del-item").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (confirm("واش متأكد بغيتي تحذف هاد الموديل؟")) {
+            await deleteDoc(doc(db, "caftans", btn.dataset.id));
+          }
+        });
+      });
     }
 
-    document.getElementById("prevImg").addEventListener("click", () => {
-      if (!activeItem) return;
-      const len = getPhotos(activeItem).length || 1;
-      galleryIdx = (galleryIdx - 1 + len) % len;
-      renderGallery();
-    });
-    document.getElementById("nextImg").addEventListener("click", () => {
-      if (!activeItem) return;
-      const len = getPhotos(activeItem).length || 1;
-      galleryIdx = (galleryIdx + 1) % len;
-      renderGallery();
-    });
-
-    document.querySelectorAll(".mode-chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".mode-chip").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        requestMode = btn.dataset.mode;
-        updateWaLink();
-      });
-    });
-
-    const lightbox = document.getElementById("lightbox");
-    document.getElementById("closeLightbox").addEventListener("click", () => lightbox.classList.remove("open"));
-    lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.classList.remove("open"); });
-
+    // الأحداث
     document.querySelectorAll(".aud-chip").forEach(btn => {
       btn.addEventListener("click", () => {
         audience = btn.dataset.audience;
@@ -750,40 +793,20 @@
       });
     });
 
-    const adminModal = document.getElementById("adminModal");
-    document.getElementById("openAdmin").addEventListener("click", () => {
-      document.getElementById("loginMsg").textContent = "";
-      document.getElementById("adminMsg").textContent = "";
-      adminModal.classList.add("open");
-    });
-    document.getElementById("closeAdmin").addEventListener("click", () => adminModal.classList.remove("open"));
-    adminModal.addEventListener("click", e => { if (e.target === adminModal) adminModal.classList.remove("open"); });
+    document.getElementById("closeLightbox").addEventListener("click", () => document.getElementById("lightbox").classList.remove("open"));
+    document.getElementById("prevImg").addEventListener("click", () => { galleryIdx--; renderLightboxGallery(); });
+    document.getElementById("nextImg").addEventListener("click", () => { galleryIdx++; renderLightboxGallery(); });
 
-    const banner = document.getElementById("syncBanner");
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const auth = getAuth(app);
-    const dressesCol = collection(db, "dresses");
-
-    onSnapshot(query(dressesCol, orderBy("createdAt", "desc")), (snap) => {
-      banner.style.display = "none";
-      items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderGrid();
-      renderAdminList();
-    }, (err) => {
-      banner.style.display = "block";
-      banner.textContent = "خطأ في الاتصال بـ Firestore: " + (err?.code || "permission-denied");
-      renderGrid();
+    document.querySelectorAll(".mode-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        requestMode = chip.dataset.mode;
+        document.querySelectorAll(".mode-chip").forEach(c => c.classList.toggle("active", c === chip));
+        updateWaLink();
+      });
     });
 
-    onAuthStateChanged(auth, (user) => {
-      document.getElementById("loginBox").style.display = user ? "none" : "block";
-      document.getElementById("panelBox").style.display = user ? "block" : "none";
-      if (user) {
-        document.getElementById("whoSpan").textContent = user.email || "";
-        renderAdminList();
-      }
-    });
+    document.getElementById("openAdmin").addEventListener("click", () => document.getElementById("adminModal").classList.add("open"));
+    document.getElementById("closeAdmin").addEventListener("click", () => document.getElementById("adminModal").classList.remove("open"));
 
     document.getElementById("loginBtn").addEventListener("click", async () => {
       const email = document.getElementById("emailInput").value.trim();
@@ -793,119 +816,77 @@
       try {
         await signInWithEmailAndPassword(auth, email, pass);
       } catch (e) {
-        msg.textContent = e?.code || "تعذر تسجيل الدخول.";
+        msg.textContent = "خطأ في الدخول: " + (e.code || e.message);
       }
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
 
-    async function compressOneFile(file) {
-      const dataUrl = await new Promise((res, rej) => {
-        const r = new FileReader();
-        r.onload = () => res(r.result);
-        r.onerror = rej;
-        r.readAsDataURL(file);
-      });
-      const img = await new Promise((res, rej) => {
-        const im = new Image();
-        im.onload = () => res(im);
-        im.onerror = rej;
-        im.src = dataUrl;
-      });
-      const canvas = document.createElement("canvas");
-      const scale = Math.min(1, 480 / (img.width || 480));
-      canvas.width = Math.max(1, Math.round((img.width || 480) * scale));
-      canvas.height = Math.max(1, Math.round((img.height || 640) * scale));
-      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-      return canvas.toDataURL("image/jpeg", 0.50);
-    }
-
-    async function resolveSlot(fileInputId, urlInputId, fallbackTitle) {
-      const file = document.getElementById(fileInputId).files?.[0];
-      const url = document.getElementById(urlInputId).value.trim();
-      if (file) return await compressOneFile(file);
-      if (url) return url;
-      return fallbackTitle ? svgPlaceholder(fallbackTitle) : "";
-    }
+    onAuthStateChanged(auth, user => {
+      document.getElementById("loginBox").style.display = user ? "none" : "block";
+      document.getElementById("panelBox").style.display = user ? "block" : "none";
+      document.getElementById("whoSpan").textContent = user ? user.email : "";
+    });
 
     document.getElementById("addForm").addEventListener("submit", async e => {
       e.preventDefault();
       const msg = document.getElementById("adminMsg");
-      const pubBtn = document.getElementById("publishBtn");
-      pubBtn.disabled = true;
+      const btn = document.getElementById("publishBtn");
+      btn.disabled = true;
       msg.style.color = "#7e5912";
-      msg.textContent = "جاري تجهيز الصور والنشر...";
+      msg.textContent = "جاري النشر...";
 
       try {
-        const title = document.getElementById("fTitle").value.trim();
-        const aud = document.getElementById("fAudience").value;
-        const st = document.getElementById("fStyle").value;
+        const images = [];
+        const frontFile = document.getElementById("fFrontFile").files[0];
+        const frontUrl = document.getElementById("fFrontUrl").value.trim();
+        if (frontFile) images.push(await fileToCompressedDataUrl(frontFile));
+        else if (frontUrl) images.push(frontUrl);
 
-        const frontImage = await resolveSlot("fFrontFile", "fFrontUrl", title);
-        const backImage = await resolveSlot("fBackFile", "fBackUrl", "");
+        const backFile = document.getElementById("fBackFile").files[0];
+        const backUrl = document.getElementById("fBackUrl").value.trim();
+        if (backFile) images.push(await fileToCompressedDataUrl(backFile));
+        else if (backUrl) images.push(backUrl);
 
-        const extraFiles = Array.from(document.getElementById("fExtraFiles").files || []).slice(0, 2);
-        const extraImages = [];
+        const extraFiles = Array.from(document.getElementById("fExtraFiles").files || []);
         for (const f of extraFiles) {
-          extraImages.push(await compressOneFile(f));
+          images.push(await fileToCompressedDataUrl(f));
         }
 
-        const images = [frontImage, backImage, ...extraImages].filter(Boolean);
-
-        await addDoc(dressesCol, {
-          title,
-          audience: aud,
-          style: st,
+        await addDoc(collection(db, "caftans"), {
+          title: document.getElementById("fTitle").value.trim(),
+          audience: document.getElementById("fAudience").value,
+          style: document.getElementById("fStyle").value,
           size: document.getElementById("fSize").value.trim(),
           price: Number(document.getElementById("fPrice").value || 0),
           reserved: document.getElementById("fReserved").value === "true",
-          frontImage,
-          backImage: backImage || "",
           images,
-          imageUrl: frontImage,
           createdAt: serverTimestamp()
         });
 
-        audience = aud;
-        style = st;
-        syncChips();
         e.target.reset();
         msg.style.color = "#139249";
-        msg.textContent = `تنشر القفطان بـ ${images.length} صور في Firebase.`;
+        msg.textContent = "تم النشر بنجاح.";
       } catch (err) {
         msg.style.color = "#b51329";
-        msg.textContent = "فشل النشر: " + (err?.code || "تأكد من حجم الصور أو صلاحيات Firestore.");
+        msg.textContent = "وقع خطأ: " + (err.message || err);
       } finally {
-        pubBtn.disabled = false;
+        btn.disabled = false;
       }
     });
 
-    function renderAdminList() {
-      const box = document.getElementById("adminList");
-      box.innerHTML = "";
-      items.forEach(it => {
-        const count = getPhotos(it).length;
-        const row = document.createElement("div");
-        row.className = "row-item";
-        row.innerHTML = `
-          <div>
-            <strong>${esc(it.title || "")}</strong>
-            <div style="font-size:0.78rem;color:var(--muted);">${it.audience === "kids" ? "الصغار" : "الكبار"} • ${esc(it.style || "")} • ${esc(it.size || "-")} • ${count} صور • ${it.reserved ? "محجوز" : "متاح"}</div>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-dark" data-t="${it.id}">${it.reserved ? "تحرير" : "محجوز"}</button>
-            <button type="button" class="btn btn-red" data-d="${it.id}">حذف</button>
-          </div>
-        `;
-        row.querySelector("[data-t]").addEventListener("click", async () => {
-          await updateDoc(doc(db, "dresses", it.id), { reserved: !it.reserved });
-        });
-        row.querySelector("[data-d]").addEventListener("click", async () => {
-          await deleteDoc(doc(db, "dresses", it.id));
-        });
-        box.appendChild(row);
-      });
-    }
+    // المزامنة المباشرة مع Firestore
+    const banner = document.getElementById("syncBanner");
+    const q = query(collection(db, "caftans"), orderBy("createdAt", "desc"));
+    onSnapshot(q, snap => {
+      banner.style.display = "none";
+      items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderGrid();
+      renderAdminList();
+    }, err => {
+      banner.style.display = "block";
+      banner.textContent = "تعذر الاتصال بقاعدة البيانات: " + (err.code || err.message);
+    });
 
     syncChips();
     renderGrid();
