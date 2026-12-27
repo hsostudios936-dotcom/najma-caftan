@@ -518,7 +518,7 @@
       </div>
 
       <div id="loginBox">
-        <input type="email" id="emailInput" placeholder="البريد الإلكتروني (m29220865@gmail.com)" style="margin-bottom:8px;" />
+        <input type="email" id="emailInput" placeholder="البريد الإلكتروني (h20965177@gmail.com)" style="margin-bottom:8px;" />
         <input type="password" id="passInput" placeholder="كلمة المرور" style="margin-bottom:8px;" />
         <button type="button" class="btn btn-gold" style="width:100%;" id="loginBtn">دخول</button>
         <p id="loginMsg" style="color:#b51329;font-size:0.86rem;margin:6px 0 0;"></p>
@@ -552,7 +552,7 @@
             </select>
 
             <div class="photo-box">
-              <label for="fFrontFile">1. صورة من القدام</label>
+              <label for="fFrontFile">1. صورة من القدام (إجبارية: ملف أو رابط)</label>
               <input type="file" id="fFrontFile" accept="image/*" />
               <input type="url" id="fFrontUrl" placeholder="أو رابط صورة القدام (اختياري)" />
             </div>
@@ -564,8 +564,9 @@
             </div>
 
             <div class="photo-box span-2">
-              <label for="fExtraFiles">3. صور إضافية (اختياري)</label>
+              <label for="fExtraFiles">3. صورة ثالثة أو صور إضافية (اختياري)</label>
               <input type="file" id="fExtraFiles" accept="image/*" multiple />
+              <input type="url" id="fExtraUrl" placeholder="أو رابط صورة إضافية (اختياري)" />
             </div>
           </div>
 
@@ -591,17 +592,24 @@
     const WA_NUMBER = "212658160986";
 
     const firebaseConfig = {
-  apiKey: "AIzaSyCesauzVMq23x5zIxcEhQqqk-qIZibLdgI",
-  authDomain: "qoftan.firebaseapp.com",
-  projectId: "qoftan",
-  storageBucket: "qoftan.firebasestorage.app",
-  messagingSenderId: "268079258695",
-  appId: "1:268079258695:web:3d6c2f228137d4da1ce562",
-  measurementId: "G-9LNB9X5JS1"
-};
+      apiKey: "AIzaSyCesauzVMq23x5zIxcEhQqqk-qIZibLdgI",
+      authDomain: "qoftan.firebaseapp.com",
+      projectId: "qoftan",
+      storageBucket: "qoftan.firebasestorage.app",
+      messagingSenderId: "268079258695",
+      appId: "1:268079258695:web:3d6c2f228137d4da1ce562",
+      measurementId: "G-9LNB9X5JS1"
+    };
+
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const auth = getAuth(app);
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
 
     function svgPlaceholder(title) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
@@ -622,12 +630,6 @@
     let activeItem = null;
     let galleryIdx = 0;
     let requestMode = "شراء";
-
-    function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
-    }
 
     function getPhotos(it) {
       if (Array.isArray(it.images) && it.images.length) return it.images;
@@ -717,25 +719,31 @@
       document.getElementById("lightbox").classList.add("open");
     }
 
-    function fileToCompressedDataUrl(file, maxW = 900, quality = 0.72) {
+    function fileToCompressedDataUrl(file, maxW = 720, quality = 0.65) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxW / img.width);
+        if (!file) return reject(new Error("ما تمش اختيار الملف"));
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const scale = Math.min(1, maxW / (img.width || 1));
             const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(objectUrl);
             resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.onerror = reject;
-          img.src = reader.result;
+          } catch (e) {
+            URL.revokeObjectURL(objectUrl);
+            reject(new Error("تعذر ضغط الصورة: " + (e.message || e)));
+          }
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        img.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error("المتصفح ما قدرش يقرا الصورة (" + file.name + "). جرب صورة JPG أو PNG أخرى."));
+        };
+        img.src = objectUrl;
       });
     }
 
@@ -776,7 +784,6 @@
       });
     }
 
-    // الأحداث
     document.querySelectorAll(".aud-chip").forEach(btn => {
       btn.addEventListener("click", () => {
         audience = btn.dataset.audience;
@@ -834,10 +841,11 @@
       const btn = document.getElementById("publishBtn");
       btn.disabled = true;
       msg.style.color = "#7e5912";
-      msg.textContent = "جاري النشر...";
+      msg.textContent = "جاري ضغط الصور والنشر...";
 
       try {
         const images = [];
+
         const frontFile = document.getElementById("fFrontFile").files[0];
         const frontUrl = document.getElementById("fFrontUrl").value.trim();
         if (frontFile) images.push(await fileToCompressedDataUrl(frontFile));
@@ -849,8 +857,20 @@
         else if (backUrl) images.push(backUrl);
 
         const extraFiles = Array.from(document.getElementById("fExtraFiles").files || []);
-        for (const f of extraFiles) {
-          images.push(await fileToCompressedDataUrl(f));
+        for (const f of extraFiles.slice(0, 3)) {
+          images.push(await fileToCompressedDataUrl(f, 640, 0.6));
+        }
+
+        const extraUrl = document.getElementById("fExtraUrl").value.trim();
+        if (extraUrl) images.push(extraUrl);
+
+        if (!images.length) {
+          throw new Error("خاصك على الأقل صورة وحدة (ملف أو رابط).");
+        }
+
+        const approxBytes = images.reduce((sum, s) => sum + s.length, 0);
+        if (approxBytes > 900000) {
+          throw new Error("مجموع حجم الصور كبير بزاف لقاعدة البيانات. نقص عدد الصور أو جرب صور أصغر.");
         }
 
         await addDoc(collection(db, "caftans"), {
@@ -866,16 +886,15 @@
 
         e.target.reset();
         msg.style.color = "#139249";
-        msg.textContent = "تم النشر بنجاح.";
+        msg.textContent = `تم النشر بنجاح (${images.length} صور).`;
       } catch (err) {
         msg.style.color = "#b51329";
-        msg.textContent = "وقع خطأ: " + (err.message || err);
+        msg.textContent = "وقع خطأ: " + (err && err.message ? err.message : String(err));
       } finally {
         btn.disabled = false;
       }
     });
 
-    // المزامنة المباشرة مع Firestore
     const banner = document.getElementById("syncBanner");
     const q = query(collection(db, "caftans"), orderBy("createdAt", "desc"));
     onSnapshot(q, snap => {
