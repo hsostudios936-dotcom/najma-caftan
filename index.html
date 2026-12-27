@@ -17,6 +17,8 @@
       --card-bg: #ffffff;
       --line: rgba(201, 155, 46, 0.42);
       --crimson: #d91e36;
+      --sold: #4b5563;
+      --avail: #15803d;
       --wa: #18a957;
     }
 
@@ -31,20 +33,42 @@
     }
 
     .logo-header {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 12px 12px 10px;
+      padding: 18px 12px 10px;
       background: #ffffff;
-      border-bottom: 1px solid rgba(201, 155, 46, 0.25);
+    }
+
+    .header-ribbon {
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      height: 28px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #110b14, #24152b 50%, #110b14);
+      border: 1px solid rgba(201, 155, 46, 0.55);
+      box-shadow: 0 6px 18px rgba(17, 11, 20, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 16px;
     }
 
     .royal-logo {
-      width: 62px;
-      height: 62px;
+      position: relative;
+      z-index: 3;
+      margin-top: -24px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
-      padding: 3px;
+      padding: 3.5px;
       background: linear-gradient(135deg, #fff1c2, var(--gold), #7e5912);
+      box-shadow:
+        0 10px 24px rgba(18, 10, 24, 0.36),
+        0 0 0 4px #ffffff,
+        0 0 0 5.5px rgba(201, 155, 46, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -55,7 +79,7 @@
       height: 100%;
       border-radius: 50%;
       background: radial-gradient(circle at top, #2d1435, #120815);
-      border: 1px solid rgba(247, 231, 183, 0.55);
+      border: 1px solid rgba(247, 231, 183, 0.65);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -63,51 +87,25 @@
       text-align: center;
     }
 
-    .logo-crown { font-size: 0.5rem; color: var(--gold-soft); line-height: 1; }
-    .logo-name { font-family: 'Amiri', serif; font-size: 0.84rem; font-weight: 700; line-height: 1.05; color: var(--gold-soft); }
-    .logo-nc { font-size: 0.42rem; letter-spacing: 1px; color: var(--gold); }
-    .brand-sub { margin-top: 4px; font-weight: 700; font-size: 0.82rem; color: var(--ink); }
-    .brand-handle { color: var(--muted); font-size: 0.74rem; }
+    .logo-crown { font-size: 0.54rem; color: var(--gold-soft); line-height: 1; }
+    .logo-name { font-family: 'Amiri', serif; font-size: 0.9rem; font-weight: 700; line-height: 1.05; color: var(--gold-soft); }
+    .logo-nc { font-size: 0.45rem; letter-spacing: 1px; color: var(--gold); }
+    .brand-sub { margin-top: 24px; font-weight: 800; font-size: 0.86rem; color: var(--ink); letter-spacing: 0.2px; }
+    .brand-handle { color: var(--muted); font-size: 0.74rem; line-height: 1.2; }
 
     .wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 10px 8px 72px;
+      padding: 4px 8px 72px;
       background: var(--page-bg);
     }
 
-    .audience-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .aud-chip {
-      width: 100%;
-      border: 1.5px solid var(--line);
-      background: #faf6ee;
-      color: var(--ink);
-      padding: 11px 12px;
-      border-radius: 12px;
-      font-family: 'Amiri', serif;
-      font-weight: 700;
-      font-size: 1.15rem;
-      cursor: pointer;
-    }
-
-    .aud-chip.active {
-      background: linear-gradient(135deg, #f8e5a6, var(--gold), #9d7114);
-      color: #190e1c;
-      border-color: #8f6510;
-    }
-
     .style-scroller-wrap {
-      padding: 6px 8px;
+      padding: 5px 7px;
       border-radius: 12px;
       background: #faf7f2;
       border: 1px solid var(--line);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .style-scroller {
@@ -124,10 +122,10 @@
       border: 1px solid var(--line);
       background: #ffffff;
       color: var(--ink);
-      padding: 7px 13px;
+      padding: 6px 13px;
       border-radius: 10px;
       font-family: 'Amiri', serif;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -137,19 +135,6 @@
       background: linear-gradient(135deg, #f5df9d, var(--gold));
       color: #190e1c;
       border-color: #8f6510;
-    }
-
-    .sync-banner {
-      display: none;
-      margin-bottom: 8px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(181, 19, 41, 0.35);
-      background: #fff3f5;
-      color: #9e1124;
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-align: center;
     }
 
     .grid {
@@ -171,32 +156,34 @@
     .thumb {
       position: relative;
       aspect-ratio: 3 / 4;
-      background: #f4eef8;
+      background: #f8f5fa;
       overflow: hidden;
     }
 
     .thumb img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
     }
 
-    .card.reserved .thumb img { filter: brightness(0.68) saturate(0.75); }
+    .card.status-reserved .thumb img { filter: brightness(0.75) saturate(0.85); }
+    .card.status-sold .thumb img { filter: grayscale(0.75) brightness(0.65); }
 
-    .reserved-tag {
+    .status-ribbon {
       position: absolute;
       top: 12px;
-      right: -36px;
-      background: var(--crimson);
+      right: -38px;
       color: #fff;
       font-weight: 800;
-      font-size: 0.72rem;
-      padding: 4px 44px;
+      font-size: 0.7rem;
+      padding: 4px 46px;
       transform: rotate(35deg);
       z-index: 2;
       pointer-events: none;
     }
+    .status-ribbon.reserved { background: var(--crimson); }
+    .status-ribbon.sold { background: var(--sold); }
 
     .card-body {
       padding: 8px 9px 10px;
@@ -214,17 +201,34 @@
       line-height: 1.2;
     }
 
+    .meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
     .card-size {
       display: inline-block;
-      width: fit-content;
       background: #fdf5df;
       border: 1px solid var(--line);
       color: #7e5912;
       padding: 1px 8px;
       border-radius: 7px;
       font-weight: 800;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
     }
+
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .status-pill.available { background: #dcfce7; color: var(--avail); }
+    .status-pill.reserved { background: #ffe4e6; color: var(--crimson); }
+    .status-pill.sold { background: #e5e7eb; color: #374151; }
 
     .card-price {
       color: #8f6510;
@@ -270,7 +274,7 @@
     .lightbox-box {
       width: 100%;
       max-width: 520px;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.96);
       border: 1.5px solid var(--gold);
       border-radius: 20px;
       padding: 14px;
@@ -282,7 +286,7 @@
       position: relative;
       border-radius: 14px;
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.6);
+      background: #f8f5fa;
       aspect-ratio: 4 / 5;
     }
     .gallery-stage img { width: 100%; height: 100%; object-fit: contain; }
@@ -295,7 +299,7 @@
       height: 36px;
       border-radius: 50%;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       color: var(--ink);
       font-size: 1.25rem;
       cursor: pointer;
@@ -304,7 +308,7 @@
     .nav-arrow.next { left: 8px; }
 
     .thumbs-row { display: flex; justify-content: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-    .thumbs-row img { width: 48px; height: 60px; object-fit: cover; border-radius: 7px; border: 2px solid transparent; cursor: pointer; }
+    .thumbs-row img { width: 52px; height: 66px; object-fit: contain; border-radius: 7px; border: 2px solid transparent; cursor: pointer; background: #f8f5fa; }
     .thumbs-row img.active { border-color: var(--gold); }
 
     .mode-row { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
@@ -312,10 +316,10 @@
       border: 1px solid var(--line);
       background: #ffffff;
       color: var(--ink);
-      padding: 6px 14px;
+      padding: 6px 18px;
       border-radius: 999px;
       font-family: inherit;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
     .mode-chip.active { background: var(--gold); color: #190e1c; }
@@ -358,11 +362,11 @@
       position: fixed;
       left: 12px;
       bottom: 12px;
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: var(--gold);
-      opacity: 0.45;
+      opacity: 0.7;
       border: none;
       cursor: pointer;
       z-index: 140;
@@ -383,14 +387,14 @@
 
     .modal-card {
       width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
+      max-width: 640px;
+      max-height: 92vh;
       overflow-y: auto;
       background: #ffffff;
       color: var(--ink);
       border: 1.5px solid var(--gold);
       border-radius: 18px;
-      padding: 18px;
+      padding: 16px;
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -399,16 +403,21 @@
     .photo-box {
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 9px;
+      padding: 10px;
       background: #fcfaf5;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-    .photo-box label {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: #7e5912;
+    .photo-box label { font-size: 0.84rem; font-weight: 800; color: #7e5912; }
+    .mini-prev {
+      width: 100%;
+      height: 120px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #f8f5fa;
+      border: 1px dashed var(--line);
+      display: none;
     }
 
     .modal-card input, .modal-card select {
@@ -422,33 +431,57 @@
       font-size: 0.88rem;
     }
 
-    .btn { border: none; border-radius: 10px; padding: 9px 12px; font-family: inherit; font-weight: 800; cursor: pointer; }
+    .btn { border: none; border-radius: 10px; padding: 8px 11px; font-family: inherit; font-weight: 800; cursor: pointer; font-size: 0.82rem; }
     .btn-gold { background: var(--gold); color: #190e1c; }
     .btn-dark { background: #efe9f3; color: var(--ink); }
     .btn-red { background: #ffe5e9; color: #b51329; }
+    .btn-green { background: #dcfce7; color: #15803d; }
 
-    .row-item {
+    .admin-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 10px;
+      background: #fcfaf6;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .admin-item-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 9px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      margin-top: 8px;
-      background: #fcfaf6;
+      flex-wrap: wrap;
     }
+    .admin-item-imgs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .admin-item-imgs img {
+      width: 58px;
+      height: 74px;
+      object-fit: contain;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: #f8f5fa;
+      flex: 0 0 auto;
+    }
+    .status-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
     @media (max-width: 540px) { .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <header class="logo-header">
-    <div class="royal-logo">
-      <div class="royal-logo-inner">
-        <span class="logo-crown">✦ ♛ ✦</span>
-        <span class="logo-name">قفطان نجمة</span>
-        <span class="logo-nc">NAJMA</span>
+    <div class="header-ribbon">
+      <div class="royal-logo">
+        <div class="royal-logo-inner">
+          <span class="logo-crown">✦ ♛ ✦</span>
+          <span class="logo-name">قفطان نجمة</span>
+          <span class="logo-nc">NAJMA</span>
+        </div>
       </div>
     </div>
     <div class="brand-sub">caftan by hasna</div>
@@ -456,22 +489,14 @@
   </header>
 
   <main class="wrap">
-    <div class="audience-row">
-      <button type="button" class="aud-chip active" data-audience="adults">الكبار</button>
-      <button type="button" class="aud-chip" data-audience="kids">الصغار</button>
-    </div>
-
     <section class="style-scroller-wrap">
       <div class="style-scroller" id="styleScroller">
-        <button type="button" class="style-item active" data-style="أمازيغي">أمازيغي</button>
+        <button type="button" class="style-item active" data-style="الكل">الكل</button>
+        <button type="button" class="style-item" data-style="أمازيغي">أمازيغي</button>
         <button type="button" class="style-item" data-style="مغربي تقليدي">مغربي تقليدي</button>
-        <button type="button" class="style-item" data-style="عصري ملكي">عصري ملكي</button>
-        <button type="button" class="style-item" data-style="جوهرة">جوهرة</button>
         <button type="button" class="style-item" data-style="تكشيطة">تكشيطة</button>
       </div>
     </section>
-
-    <div class="sync-banner" id="syncBanner"></div>
 
     <section class="grid" id="grid"></section>
     <div class="empty-state" id="emptyState">لا توجد موديلات في هاد القسم حالياً.</div>
@@ -501,8 +526,8 @@
       <div class="thumbs-row" id="lbThumbs"></div>
       <p id="lbMeta" style="margin:8px 0 4px;font-size:0.9rem;"></p>
       <div class="mode-row">
-        <button type="button" class="mode-chip active" data-mode="شراء">بغيت ناخدو</button>
-        <button type="button" class="mode-chip" data-mode="كراء">بغيت نكريه</button>
+        <button type="button" class="mode-chip active" data-mode="شراء">شراء</button>
+        <button type="button" class="mode-chip" data-mode="كراء">كراء</button>
       </div>
       <a class="wa-cta" id="lbWaBtn" target="_blank" rel="noopener">طلب عبر واتساب</a>
     </div>
@@ -513,68 +538,53 @@
   <div class="modal-bg" id="adminModal">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h3 style="margin:0;color:#7e5912;">لوحة الإدارة (Firebase)</h3>
+        <h3 style="margin:0;color:#7e5912;">إدارة الموديلات</h3>
         <button type="button" class="btn btn-dark" id="closeAdmin">إغلاق</button>
       </div>
 
       <div id="loginBox">
-        <input type="email" id="emailInput" placeholder="البريد الإلكتروني (h20965177@gmail.com)" style="margin-bottom:8px;" />
-        <input type="password" id="passInput" placeholder="كلمة المرور" style="margin-bottom:8px;" />
+        <input type="email" id="emailInput" placeholder="الجيمايل" style="margin-bottom:8px;" />
+        <input type="password" id="passInput" placeholder="الكود" style="margin-bottom:8px;" />
         <button type="button" class="btn btn-gold" style="width:100%;" id="loginBtn">دخول</button>
-        <p id="loginMsg" style="color:#b51329;font-size:0.86rem;margin:6px 0 0;"></p>
+        <p id="loginMsg" style="color:#b51329;font-size:0.84rem;margin:6px 0 0;"></p>
       </div>
 
       <div id="panelBox" style="display:none;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <span id="whoSpan" style="font-size:0.82rem;color:var(--muted);"></span>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+          <span id="whoSpan" style="font-size:0.8rem;color:var(--muted);"></span>
           <button type="button" class="btn btn-red" id="logoutBtn">خروج</button>
         </div>
 
         <form id="addForm">
           <div class="grid-2">
-            <input class="span-2" type="text" id="fTitle" required placeholder="اسم القفطان" />
-            <select id="fAudience">
-              <option value="adults">الكبار</option>
-              <option value="kids">الصغار</option>
-            </select>
-            <select id="fStyle">
+            <input class="span-2" type="text" id="fTitle" required placeholder="أمازيغي" />
+            <input type="text" id="fSize" required placeholder="لاطاي (مثال: L / XL)" />
+            <input type="number" id="fPrice" required min="0" placeholder="الثمن (درهم)" />
+            <select class="span-2" id="fStyle">
               <option value="أمازيغي">أمازيغي</option>
               <option value="مغربي تقليدي">مغربي تقليدي</option>
-              <option value="عصري ملكي">عصري ملكي</option>
-              <option value="جوهرة">جوهرة</option>
               <option value="تكشيطة">تكشيطة</option>
             </select>
-            <input type="text" id="fSize" required placeholder="المقاس (مثال: XL)" />
-            <input type="number" id="fPrice" required min="0" placeholder="الثمن (درهم)" />
-            <select id="fReserved" class="span-2">
-              <option value="false">متاح</option>
-              <option value="true">محجوز (أحمر)</option>
-            </select>
 
             <div class="photo-box">
-              <label for="fFrontFile">1. صورة من القدام (إجبارية: ملف أو رابط)</label>
-              <input type="file" id="fFrontFile" accept="image/*" />
-              <input type="url" id="fFrontUrl" placeholder="أو رابط صورة القدام (اختياري)" />
+              <label for="fImg1">صورة 1 (القدام)</label>
+              <input type="file" id="fImg1" accept="image/*" />
+              <img id="prev1" class="mini-prev" alt="" />
             </div>
 
             <div class="photo-box">
-              <label for="fBackFile">2. صورة من اللور (الظهر)</label>
-              <input type="file" id="fBackFile" accept="image/*" />
-              <input type="url" id="fBackUrl" placeholder="أو رابط صورة اللور (اختياري)" />
-            </div>
-
-            <div class="photo-box span-2">
-              <label for="fExtraFiles">3. صورة ثالثة أو صور إضافية (اختياري)</label>
-              <input type="file" id="fExtraFiles" accept="image/*" multiple />
-              <input type="url" id="fExtraUrl" placeholder="أو رابط صورة إضافية (اختياري)" />
+              <label for="fImg2">صورة 2 (اللور)</label>
+              <input type="file" id="fImg2" accept="image/*" />
+              <img id="prev2" class="mini-prev" alt="" />
             </div>
           </div>
 
-          <button class="btn btn-gold" id="publishBtn" style="width:100%;margin-top:10px;" type="submit">نشر</button>
-          <p id="adminMsg" style="margin:6px 0 0;font-size:0.86rem;"></p>
+          <button class="btn btn-gold" id="publishBtn" style="width:100%;margin-top:10px;" type="submit">حفظ وعرض في الصفحة</button>
+          <p id="adminMsg" style="margin:6px 0 0;font-size:0.84rem;"></p>
         </form>
 
-        <div id="adminList" style="margin-top:14px;"></div>
+        <h4 style="margin:16px 0 4px;color:#7e5912;">كل الموديلات (تبديل الحالة):</h4>
+        <div id="adminList"></div>
       </div>
     </div>
   </div>
@@ -582,14 +592,12 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, collection, addDoc, deleteDoc, updateDoc,
-      doc, onSnapshot, query, orderBy, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import {
       getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const WA_NUMBER = "212658160986";
+    const STORAGE_KEY = "najma_caftan_simple_v1";
+    const ADMIN_EMAIL = "h20965177@gmail.com";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCesauzVMq23x5zIxcEhQqqk-qIZibLdgI",
@@ -602,7 +610,6 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
     const auth = getAuth(app);
 
     function esc(s) {
@@ -611,44 +618,70 @@
       }[c]));
     }
 
-    function svgPlaceholder(title) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#2c1235"/><stop offset="100%" stop-color="#140818"/>
-        </linearGradient></defs>
-        <rect width="600" height="800" fill="url(#g)"/>
-        <rect x="30" y="30" width="540" height="740" rx="26" fill="none" stroke="#d6ad46" stroke-width="4"/>
-        <text x="300" y="370" text-anchor="middle" fill="#f7e7b7" font-size="44" font-family="serif">♛ قفطان نجمة ♛</text>
-        <text x="300" y="435" text-anchor="middle" fill="#fff3d6" font-size="30" font-family="sans-serif">${esc(title)}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    function statusLabel(st) {
+      if (st === "reserved") return "محجوز";
+      if (st === "sold") return "مبيوع";
+      return "متوفر";
     }
 
-    let items = [];
-    let audience = "adults";
-    let style = "أمازيغي";
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveItems(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    let items = loadItems();
+    let style = "الكل";
     let activeItem = null;
     let galleryIdx = 0;
     let requestMode = "شراء";
+    const draftImgs = { 1: "", 2: "" };
 
-    function getPhotos(it) {
-      if (Array.isArray(it.images) && it.images.length) return it.images;
-      const arr = [];
-      if (it.frontImage) arr.push(it.frontImage);
-      if (it.backImage) arr.push(it.backImage);
-      if (!arr.length && it.imageUrl) arr.push(it.imageUrl);
-      return arr.length ? arr : [svgPlaceholder(it.title || "قفطان")];
+    function isAuthorizedAdmin(user) {
+      return Boolean(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
     }
 
-    function syncChips() {
-      document.querySelectorAll(".aud-chip").forEach(b => b.classList.toggle("active", b.dataset.audience === audience));
-      document.querySelectorAll(".style-item").forEach(b => b.classList.toggle("active", b.dataset.style === style));
+    function updateAuthUI(user) {
+      const ok = isAuthorizedAdmin(user);
+      document.getElementById("loginBox").style.display = ok ? "none" : "block";
+      document.getElementById("panelBox").style.display = ok ? "block" : "none";
+      document.getElementById("whoSpan").textContent = ok ? `متصل: ${user.email}` : "";
+      if (ok) renderAdminList();
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("تعذر قراءة الصورة."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function syncStyleChips() {
+      document.querySelectorAll(".style-item").forEach(b => {
+        b.classList.toggle("active", b.dataset.style === style);
+      });
     }
 
     function renderGrid() {
       const grid = document.getElementById("grid");
       const empty = document.getElementById("emptyState");
-      const filtered = items.filter(it => (it.audience || "adults") === audience && (it.style || "أمازيغي") === style);
+      const filtered = style === "الكل" ? items : items.filter(it => it.style === style);
 
       if (!filtered.length) {
         grid.innerHTML = "";
@@ -658,18 +691,28 @@
       empty.style.display = "none";
 
       grid.innerHTML = filtered.map(it => {
-        const photos = getPhotos(it);
-        const isReserved = Boolean(it.reserved);
+        const st = it.status || "available";
+        const imgs = Array.isArray(it.images) ? it.images.filter(Boolean) : [];
+        const mainImg = imgs[0] || "";
+        const ribbon = st === "reserved"
+          ? `<div class="status-ribbon reserved">محجوز</div>`
+          : st === "sold"
+            ? `<div class="status-ribbon sold">مبيوع</div>`
+            : "";
+
         return `
-          <article class="card ${isReserved ? "reserved" : ""}" data-id="${esc(it.id)}">
+          <article class="card status-${st}" data-id="${esc(it.id)}">
             <div class="thumb">
-              ${isReserved ? `<div class="reserved-tag">محجوز</div>` : ""}
-              <img src="${esc(photos[0])}" alt="${esc(it.title || "قفطان")}" loading="lazy" />
+              ${ribbon}
+              ${mainImg ? `<img src="${esc(mainImg)}" alt="${esc(it.title)}" />` : ""}
             </div>
             <div class="card-body">
-              <h3 class="card-name">${esc(it.title || "قفطان")}</h3>
-              <span class="card-size">المقاس: ${esc(it.size || "-")}</span>
-              <div class="card-price">${esc(it.price || 0)} درهم</div>
+              <h3 class="card-name">${esc(it.title)}</h3>
+              <div class="meta-line">
+                <span class="card-size">لاطاي: ${esc(it.size)}</span>
+                <span class="status-pill ${st}">${statusLabel(st)}</span>
+              </div>
+              <div class="card-price">${esc(it.price)} درهم</div>
             </div>
           </article>
         `;
@@ -685,24 +728,33 @@
 
     function updateWaLink() {
       if (!activeItem) return;
-      const msg = `السلام عليكم قفطان نجمة، ${requestMode === "كراء" ? "بغيت نكري" : "بغيت ناخد"} الموديل: ${activeItem.title || ""} (المقاس: ${activeItem.size || ""}، الثمن: ${activeItem.price || 0} درهم)`;
-      document.getElementById("lbWaBtn").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+      const lines = [
+        "السلام عليكم قفطان نجمة 👑",
+        `عجبني الموديل: ${activeItem.title}`,
+        `النوع: ${activeItem.style}`,
+        `لاطاي: ${activeItem.size}`,
+        `الثمن: ${activeItem.price} درهم`,
+        `الحالة: ${statusLabel(activeItem.status)}`,
+        `الطلب: ${requestMode}`
+      ];
+      document.getElementById("lbWaBtn").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
     }
 
-    function renderLightboxGallery() {
+    function renderLightbox() {
       if (!activeItem) return;
-      const photos = getPhotos(activeItem);
-      galleryIdx = ((galleryIdx % photos.length) + photos.length) % photos.length;
-      document.getElementById("lbImg").src = photos[galleryIdx];
+      const imgs = (activeItem.images || []).filter(Boolean);
+      if (!imgs.length) return;
+      galleryIdx = ((galleryIdx % imgs.length) + imgs.length) % imgs.length;
+      document.getElementById("lbImg").src = imgs[galleryIdx];
 
       const thumbs = document.getElementById("lbThumbs");
-      thumbs.innerHTML = photos.map((src, i) =>
+      thumbs.innerHTML = imgs.map((src, i) =>
         `<img src="${esc(src)}" class="${i === galleryIdx ? "active" : ""}" data-i="${i}" alt="" />`
       ).join("");
       thumbs.querySelectorAll("img").forEach(img => {
         img.addEventListener("click", () => {
           galleryIdx = Number(img.dataset.i);
-          renderLightboxGallery();
+          renderLightbox();
         });
       });
     }
@@ -712,98 +764,78 @@
       galleryIdx = 0;
       requestMode = "شراء";
       document.querySelectorAll(".mode-chip").forEach(c => c.classList.toggle("active", c.dataset.mode === requestMode));
-      document.getElementById("lbTitle").textContent = it.title || "قفطان";
-      document.getElementById("lbMeta").textContent = `${it.style || ""} · المقاس: ${it.size || "-"} · ${it.price || 0} درهم ${it.reserved ? "· (محجوز)" : ""}`;
-      renderLightboxGallery();
+      document.getElementById("lbTitle").textContent = it.title;
+      document.getElementById("lbMeta").textContent = `${it.style} · لاطاي: ${it.size} · ${it.price} درهم · ${statusLabel(it.status)}`;
+      renderLightbox();
       updateWaLink();
       document.getElementById("lightbox").classList.add("open");
-    }
-
-    function fileToCompressedDataUrl(file, maxW = 720, quality = 0.65) {
-      return new Promise((resolve, reject) => {
-        if (!file) return reject(new Error("ما تمش اختيار الملف"));
-        const objectUrl = URL.createObjectURL(file);
-        const img = new Image();
-        img.onload = () => {
-          try {
-            const scale = Math.min(1, maxW / (img.width || 1));
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            URL.revokeObjectURL(objectUrl);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          } catch (e) {
-            URL.revokeObjectURL(objectUrl);
-            reject(new Error("تعذر ضغط الصورة: " + (e.message || e)));
-          }
-        };
-        img.onerror = () => {
-          URL.revokeObjectURL(objectUrl);
-          reject(new Error("المتصفح ما قدرش يقرا الصورة (" + file.name + "). جرب صورة JPG أو PNG أخرى."));
-        };
-        img.src = objectUrl;
-      });
     }
 
     function renderAdminList() {
       const box = document.getElementById("adminList");
       if (!items.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:0.86rem;">ما كاين حتى موديل دابا.</p>`;
+        box.innerHTML = `<p style="color:var(--muted);font-size:0.86rem;">ما كاين حتى موديل.</p>`;
         return;
       }
-      box.innerHTML = items.map(it => `
-        <div class="row-item">
-          <div>
-            <strong>${esc(it.title || "")}</strong>
-            <div style="font-size:0.78rem;color:var(--muted);">${esc(it.audience || "")} · ${esc(it.style || "")} · ${esc(it.price || 0)} درهم</div>
+      box.innerHTML = items.map(it => {
+        const st = it.status || "available";
+        const imgs = (it.images || []).filter(Boolean);
+        return `
+          <div class="admin-item">
+            <div class="admin-item-top">
+              <div>
+                <strong>${esc(it.title)}</strong>
+                <div style="font-size:0.78rem;color:var(--muted);">${esc(it.style)} · لاطاي: ${esc(it.size)} · ${esc(it.price)} درهم</div>
+              </div>
+              <span class="status-pill ${st}">${statusLabel(st)}</span>
+            </div>
+            <div class="admin-item-imgs">
+              ${imgs.map(src => `<img src="${esc(src)}" alt="" />`).join("")}
+            </div>
+            <div class="status-actions">
+              <button type="button" class="btn btn-green set-st" data-id="${esc(it.id)}" data-st="available">متوفر</button>
+              <button type="button" class="btn btn-red set-st" data-id="${esc(it.id)}" data-st="reserved">محجوز</button>
+              <button type="button" class="btn btn-dark set-st" data-id="${esc(it.id)}" data-st="sold">مبيوع</button>
+              <button type="button" class="btn btn-red del-it" data-id="${esc(it.id)}">حذف</button>
+            </div>
           </div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-dark toggle-res" data-id="${esc(it.id)}" data-res="${Boolean(it.reserved)}">
-              ${it.reserved ? "إتاحة" : "حجز"}
-            </button>
-            <button type="button" class="btn btn-red del-item" data-id="${esc(it.id)}">حذف</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
-      box.querySelectorAll(".toggle-res").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          const cur = btn.dataset.res === "true";
-          await updateDoc(doc(db, "caftans", btn.dataset.id), { reserved: !cur });
+      box.querySelectorAll(".set-st").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!isAuthorizedAdmin(auth.currentUser)) return;
+          const it = items.find(x => x.id === btn.dataset.id);
+          if (!it) return;
+          it.status = btn.dataset.st;
+          saveItems(items);
+          renderGrid();
+          renderAdminList();
         });
       });
 
-      box.querySelectorAll(".del-item").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          if (confirm("واش متأكد بغيتي تحذف هاد الموديل؟")) {
-            await deleteDoc(doc(db, "caftans", btn.dataset.id));
-          }
+      box.querySelectorAll(".del-it").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!isAuthorizedAdmin(auth.currentUser)) return;
+          items = items.filter(x => x.id !== btn.dataset.id);
+          saveItems(items);
+          renderGrid();
+          renderAdminList();
         });
       });
     }
 
-    document.querySelectorAll(".aud-chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        audience = btn.dataset.audience;
-        syncChips();
-        renderGrid();
-      });
-    });
-
     document.querySelectorAll(".style-item").forEach(btn => {
       btn.addEventListener("click", () => {
         style = btn.dataset.style;
-        syncChips();
+        syncStyleChips();
         renderGrid();
       });
     });
 
     document.getElementById("closeLightbox").addEventListener("click", () => document.getElementById("lightbox").classList.remove("open"));
-    document.getElementById("prevImg").addEventListener("click", () => { galleryIdx--; renderLightboxGallery(); });
-    document.getElementById("nextImg").addEventListener("click", () => { galleryIdx++; renderLightboxGallery(); });
-
+    document.getElementById("prevImg").addEventListener("click", () => { galleryIdx--; renderLightbox(); });
+    document.getElementById("nextImg").addEventListener("click", () => { galleryIdx++; renderLightbox(); });
     document.querySelectorAll(".mode-chip").forEach(chip => {
       chip.addEventListener("click", () => {
         requestMode = chip.dataset.mode;
@@ -812,102 +844,105 @@
       });
     });
 
-    document.getElementById("openAdmin").addEventListener("click", () => document.getElementById("adminModal").classList.add("open"));
-    document.getElementById("closeAdmin").addEventListener("click", () => document.getElementById("adminModal").classList.remove("open"));
+    document.getElementById("openAdmin").addEventListener("click", () => {
+      document.getElementById("adminModal").classList.add("open");
+      updateAuthUI(auth.currentUser);
+    });
+    document.getElementById("closeAdmin").addEventListener("click", () => {
+      document.getElementById("adminModal").classList.remove("open");
+    });
 
     document.getElementById("loginBtn").addEventListener("click", async () => {
       const email = document.getElementById("emailInput").value.trim();
       const pass = document.getElementById("passInput").value;
       const msg = document.getElementById("loginMsg");
       msg.textContent = "";
+
+      if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+        msg.textContent = "هاد الجيمايل ما عندوش صلاحية الإدارة.";
+        return;
+      }
+
       try {
-        await signInWithEmailAndPassword(auth, email, pass);
+        const cred = await signInWithEmailAndPassword(auth, email, pass);
+        if (!isAuthorizedAdmin(cred.user)) {
+          await signOut(auth);
+          msg.textContent = "غير مسموح لهاد الحساب بالدخول.";
+        }
       } catch (e) {
-        msg.textContent = "خطأ في الدخول: " + (e.code || e.message);
+        msg.textContent = "الجيمايل أو الكود غالط.";
       }
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
-
-    onAuthStateChanged(auth, user => {
-      document.getElementById("loginBox").style.display = user ? "none" : "block";
-      document.getElementById("panelBox").style.display = user ? "block" : "none";
-      document.getElementById("whoSpan").textContent = user ? user.email : "";
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      try { await signOut(auth); } catch {}
+      updateAuthUI(null);
     });
 
-    document.getElementById("addForm").addEventListener("submit", async e => {
+    onAuthStateChanged(auth, async user => {
+      if (user && !isAuthorizedAdmin(user)) {
+        try { await signOut(auth); } catch {}
+        updateAuthUI(null);
+        return;
+      }
+      updateAuthUI(user);
+    });
+
+    [1, 2].forEach(slot => {
+      document.getElementById("fImg" + slot).addEventListener("change", async e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await readFileAsDataUrl(file);
+          draftImgs[slot] = dataUrl;
+          const prev = document.getElementById("prev" + slot);
+          prev.src = dataUrl;
+          prev.style.display = "block";
+        } catch (err) {
+          document.getElementById("adminMsg").textContent = err.message;
+        }
+      });
+    });
+
+    document.getElementById("addForm").addEventListener("submit", e => {
       e.preventDefault();
-      const msg = document.getElementById("adminMsg");
-      const btn = document.getElementById("publishBtn");
-      btn.disabled = true;
-      msg.style.color = "#7e5912";
-      msg.textContent = "جاري ضغط الصور والنشر...";
-
-      try {
-        const images = [];
-
-        const frontFile = document.getElementById("fFrontFile").files[0];
-        const frontUrl = document.getElementById("fFrontUrl").value.trim();
-        if (frontFile) images.push(await fileToCompressedDataUrl(frontFile));
-        else if (frontUrl) images.push(frontUrl);
-
-        const backFile = document.getElementById("fBackFile").files[0];
-        const backUrl = document.getElementById("fBackUrl").value.trim();
-        if (backFile) images.push(await fileToCompressedDataUrl(backFile));
-        else if (backUrl) images.push(backUrl);
-
-        const extraFiles = Array.from(document.getElementById("fExtraFiles").files || []);
-        for (const f of extraFiles.slice(0, 3)) {
-          images.push(await fileToCompressedDataUrl(f, 640, 0.6));
-        }
-
-        const extraUrl = document.getElementById("fExtraUrl").value.trim();
-        if (extraUrl) images.push(extraUrl);
-
-        if (!images.length) {
-          throw new Error("خاصك على الأقل صورة وحدة (ملف أو رابط).");
-        }
-
-        const approxBytes = images.reduce((sum, s) => sum + s.length, 0);
-        if (approxBytes > 900000) {
-          throw new Error("مجموع حجم الصور كبير بزاف لقاعدة البيانات. نقص عدد الصور أو جرب صور أصغر.");
-        }
-
-        await addDoc(collection(db, "caftans"), {
-          title: document.getElementById("fTitle").value.trim(),
-          audience: document.getElementById("fAudience").value,
-          style: document.getElementById("fStyle").value,
-          size: document.getElementById("fSize").value.trim(),
-          price: Number(document.getElementById("fPrice").value || 0),
-          reserved: document.getElementById("fReserved").value === "true",
-          images,
-          createdAt: serverTimestamp()
-        });
-
-        e.target.reset();
-        msg.style.color = "#139249";
-        msg.textContent = `تم النشر بنجاح (${images.length} صور).`;
-      } catch (err) {
-        msg.style.color = "#b51329";
-        msg.textContent = "وقع خطأ: " + (err && err.message ? err.message : String(err));
-      } finally {
-        btn.disabled = false;
+      if (!isAuthorizedAdmin(auth.currentUser)) {
+        document.getElementById("adminMsg").textContent = "خاصك تسجل الدخول أولاً.";
+        return;
       }
-    });
+      const images = [draftImgs[1], draftImgs[2]].filter(Boolean);
+      const newItem = {
+        id: "m-" + Date.now(),
+        title: document.getElementById("fTitle").value.trim(),
+        size: document.getElementById("fSize").value.trim(),
+        price: Number(document.getElementById("fPrice").value || 0),
+        style: document.getElementById("fStyle").value,
+        status: "available",
+        images
+      };
 
-    const banner = document.getElementById("syncBanner");
-    const q = query(collection(db, "caftans"), orderBy("createdAt", "desc"));
-    onSnapshot(q, snap => {
-      banner.style.display = "none";
-      items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      items = [newItem, ...items];
+      const ok = saveItems(items);
       renderGrid();
       renderAdminList();
-    }, err => {
-      banner.style.display = "block";
-      banner.textContent = "تعذر الاتصال بقاعدة البيانات: " + (err.code || err.message);
+
+      draftImgs[1] = "";
+      draftImgs[2] = "";
+      document.getElementById("prev1").style.display = "none";
+      document.getElementById("prev2").style.display = "none";
+      e.target.reset();
+
+      const msg = document.getElementById("adminMsg");
+      if (ok) {
+        msg.style.color = "#15803d";
+        msg.textContent = "تم الحفظ وبان في الصفحة الرئيسية.";
+      } else {
+        msg.style.color = "#b51329";
+        msg.textContent = "التخزين ممتلئ؛ نقص حجم الصور أو احذف موديل قديم.";
+      }
     });
 
-    syncChips();
+    syncStyleChips();
     renderGrid();
   </script>
 </body>
